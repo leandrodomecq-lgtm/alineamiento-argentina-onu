@@ -13,6 +13,9 @@ Los resultados se expresan en porcentaje (0 a 100) y se calculan por año, por g
 solo para votos clave (hasta 2019) y por tema. Se guardan en outputs/tablas (CSV + Excel).
 """
 
+import io
+import zipfile
+
 import pandas as pd
 
 from limpieza import RAIZ, SOCIOS
@@ -174,13 +177,32 @@ def guardar_tablas(tablas, validacion_temas):
     validacion_temas.to_csv(CARPETA_TABLAS / "validacion_temas.csv", index=False, encoding="utf-8-sig")
 
     # Excel en formato "ancho": más cómodo para leer a simple vista.
+    # Se arma primero en memoria: ver guardar_si_cambio.
     ruta_excel = CARPETA_TABLAS / "indicadores_alineamiento_argentina.xlsx"
-    with pd.ExcelWriter(ruta_excel, engine="openpyxl") as escritor:
+    memoria = io.BytesIO()
+    with pd.ExcelWriter(memoria, engine="openpyxl") as escritor:
         pd.DataFrame(NOTAS_EXCEL).to_excel(escritor, sheet_name="Notas", index=False, header=False)
         for hoja, (origen, valor) in HOJAS_EXCEL.items():
             a_formato_ancho(tablas[origen], valor).to_excel(escritor, sheet_name=hoja, index=False)
         validacion_temas.to_excel(escritor, sheet_name="Validación temas", index=False)
+    guardar_si_cambio(ruta_excel, memoria.getvalue())
     return ruta_excel
+
+
+def contenido_xlsx(archivo):
+    """Partes internas de un .xlsx (que es un zip), sin docProps/core.xml,
+    donde openpyxl anota la fecha y hora en que se guardó."""
+    with zipfile.ZipFile(archivo) as zip_xlsx:
+        return {nombre: zip_xlsx.read(nombre) for nombre in zip_xlsx.namelist() if nombre != "docProps/core.xml"}
+
+
+def guardar_si_cambio(ruta, nuevo):
+    """Escribe el Excel solo si cambió su contenido. openpyxl graba en cada corrida
+    la fecha de guardado (y el zip, la hora de cada parte), así que reescribirlo
+    siempre haría que git lo marque como modificado aunque los datos sean iguales."""
+    if ruta.exists() and contenido_xlsx(ruta) == contenido_xlsx(io.BytesIO(nuevo)):
+        return
+    ruta.write_bytes(nuevo)
 
 
 def verificar(base, tablas):

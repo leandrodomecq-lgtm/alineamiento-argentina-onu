@@ -6,3 +6,6 @@ __pycache__/
 
 # Copia comprimida de los CSV de ONU/ (duplica los archivos)
 ONU/*.zip
+
+# Base original de la ONU (~370 MB): se descarga con src/datos_onu.py
+ONU/undl/

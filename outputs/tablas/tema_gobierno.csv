@@ -1,145 +1,163 @@
 ﻿tema,gobierno,pais,n_votaciones,coincidencia_pct,acuerdo_pct
-Armas nucleares,Alfonsín,EE.UU.,114,4.4,23.2
-Armas nucleares,Alfonsín,Brasil,115,78.3,89.1
-Armas nucleares,Alfonsín,China,106,60.4,80.2
-Armas nucleares,Menem,EE.UU.,140,30.0,51.4
-Armas nucleares,Menem,Brasil,140,63.6,80.7
-Armas nucleares,Menem,China,132,61.4,79.2
-Armas nucleares,De la Rúa,EE.UU.,28,35.7,51.8
-Armas nucleares,De la Rúa,Brasil,28,75.0,87.5
-Armas nucleares,De la Rúa,China,27,77.8,88.9
-Armas nucleares,Transición 2002-03,EE.UU.,20,5.0,27.5
-Armas nucleares,Transición 2002-03,Brasil,20,65.0,82.5
-Armas nucleares,Transición 2002-03,China,18,72.2,86.1
-Armas nucleares,N. Kirchner,EE.UU.,78,5.1,19.9
-Armas nucleares,N. Kirchner,Brasil,78,78.2,89.1
-Armas nucleares,N. Kirchner,China,76,77.6,88.8
-Armas nucleares,C. Fernández,EE.UU.,140,29.3,36.4
-Armas nucleares,C. Fernández,Brasil,141,84.4,92.2
-Armas nucleares,C. Fernández,China,137,73.0,85.8
-Armas nucleares,Macri,EE.UU.,66,24.2,32.6
-Armas nucleares,Macri,Brasil,66,81.8,90.9
-Armas nucleares,Macri,China,64,56.2,69.5
-Armas nucleares,A. Fernández,EE.UU.,17,11.8,23.5
-Armas nucleares,A. Fernández,Brasil,17,70.6,85.3
-Armas nucleares,A. Fernández,China,17,52.9,70.6
-Colonialismo,Alfonsín,EE.UU.,78,1.3,12.8
-Colonialismo,Alfonsín,Brasil,78,97.4,98.7
-Colonialismo,Alfonsín,China,78,94.9,97.4
-Colonialismo,Menem,EE.UU.,145,9.0,29.3
-Colonialismo,Menem,Brasil,144,68.8,83.3
-Colonialismo,Menem,China,143,68.5,83.2
-Colonialismo,De la Rúa,EE.UU.,25,8.0,20.0
-Colonialismo,De la Rúa,Brasil,25,92.0,96.0
-Colonialismo,De la Rúa,China,25,84.0,92.0
-Colonialismo,Transición 2002-03,EE.UU.,11,9.1,22.7
-Colonialismo,Transición 2002-03,Brasil,11,90.9,95.5
-Colonialismo,Transición 2002-03,China,11,81.8,90.9
-Colonialismo,N. Kirchner,EE.UU.,45,2.2,20.0
-Colonialismo,N. Kirchner,Brasil,46,87.0,92.4
-Colonialismo,N. Kirchner,China,44,86.4,92.0
-Colonialismo,C. Fernández,EE.UU.,107,9.3,22.4
-Colonialismo,C. Fernández,Brasil,107,83.2,91.6
-Colonialismo,C. Fernández,China,107,80.4,89.7
-Colonialismo,Macri,EE.UU.,33,18.2,27.3
-Colonialismo,Macri,Brasil,33,84.8,92.4
-Colonialismo,Macri,China,31,77.4,83.9
-Colonialismo,A. Fernández,EE.UU.,16,25.0,31.2
-Colonialismo,A. Fernández,Brasil,16,75.0,87.5
-Colonialismo,A. Fernández,China,16,62.5,75.0
-Conflicto palestino,Alfonsín,EE.UU.,152,12.5,22.4
-Conflicto palestino,Alfonsín,Brasil,153,98.0,99.0
-Conflicto palestino,Alfonsín,China,153,96.1,98.0
-Conflicto palestino,Menem,EE.UU.,255,7.5,27.1
-Conflicto palestino,Menem,Brasil,254,77.6,88.8
-Conflicto palestino,Menem,China,254,74.8,87.4
-Conflicto palestino,De la Rúa,EE.UU.,47,4.3,17.0
-Conflicto palestino,De la Rúa,Brasil,47,83.0,91.5
-Conflicto palestino,De la Rúa,China,47,87.2,93.6
-Conflicto palestino,Transición 2002-03,EE.UU.,22,4.5,15.9
-Conflicto palestino,Transición 2002-03,Brasil,22,81.8,90.9
-Conflicto palestino,Transición 2002-03,China,22,86.4,93.2
-Conflicto palestino,N. Kirchner,EE.UU.,77,3.9,11.0
-Conflicto palestino,N. Kirchner,Brasil,77,92.2,95.5
-Conflicto palestino,N. Kirchner,China,77,90.9,94.8
-Conflicto palestino,C. Fernández,EE.UU.,141,0.0,8.9
-Conflicto palestino,C. Fernández,Brasil,141,93.6,96.8
-Conflicto palestino,C. Fernández,China,142,93.7,96.8
-Conflicto palestino,Macri,EE.UU.,56,1.8,10.7
-Conflicto palestino,Macri,Brasil,56,87.5,92.0
-Conflicto palestino,Macri,China,56,85.7,92.0
-Conflicto palestino,A. Fernández,EE.UU.,9,0.0,5.6
-Conflicto palestino,A. Fernández,Brasil,9,44.4,72.2
-Conflicto palestino,A. Fernández,China,9,88.9,94.4
-Control de armas y desarme,Alfonsín,EE.UU.,168,13.1,30.4
-Control de armas y desarme,Alfonsín,Brasil,168,81.0,90.5
-Control de armas y desarme,Alfonsín,China,157,70.1,85.0
-Control de armas y desarme,Menem,EE.UU.,201,33.3,56.5
-Control de armas y desarme,Menem,Brasil,199,72.9,85.7
-Control de armas y desarme,Menem,China,191,66.5,82.2
-Control de armas y desarme,De la Rúa,EE.UU.,34,38.2,60.3
-Control de armas y desarme,De la Rúa,Brasil,34,76.5,88.2
-Control de armas y desarme,De la Rúa,China,32,56.2,78.1
-Control de armas y desarme,Transición 2002-03,EE.UU.,23,17.4,43.5
-Control de armas y desarme,Transición 2002-03,Brasil,23,60.9,80.4
-Control de armas y desarme,Transición 2002-03,China,21,52.4,76.2
-Control de armas y desarme,N. Kirchner,EE.UU.,105,12.4,27.1
-Control de armas y desarme,N. Kirchner,Brasil,105,81.9,91.0
-Control de armas y desarme,N. Kirchner,China,101,71.3,85.6
-Control de armas y desarme,C. Fernández,EE.UU.,176,36.9,45.7
-Control de armas y desarme,C. Fernández,Brasil,177,88.7,94.4
-Control de armas y desarme,C. Fernández,China,172,76.2,87.5
-Control de armas y desarme,Macri,EE.UU.,81,40.7,48.8
-Control de armas y desarme,Macri,Brasil,81,87.7,93.8
-Control de armas y desarme,Macri,China,79,65.8,77.8
-Control de armas y desarme,A. Fernández,EE.UU.,16,25.0,31.2
-Control de armas y desarme,A. Fernández,Brasil,16,75.0,87.5
-Control de armas y desarme,A. Fernández,China,16,62.5,75.0
-Derechos humanos,Alfonsín,EE.UU.,90,8.9,19.4
-Derechos humanos,Alfonsín,Brasil,91,90.1,94.5
-Derechos humanos,Alfonsín,China,88,86.4,93.2
-Derechos humanos,Menem,EE.UU.,156,35.9,51.0
-Derechos humanos,Menem,Brasil,156,63.5,80.8
-Derechos humanos,Menem,China,154,35.7,59.1
-Derechos humanos,De la Rúa,EE.UU.,38,15.8,35.5
-Derechos humanos,De la Rúa,Brasil,38,76.3,86.8
-Derechos humanos,De la Rúa,China,38,47.4,69.7
-Derechos humanos,Transición 2002-03,EE.UU.,23,17.4,30.4
-Derechos humanos,Transición 2002-03,Brasil,23,82.6,91.3
-Derechos humanos,Transición 2002-03,China,22,54.5,72.7
-Derechos humanos,N. Kirchner,EE.UU.,95,23.2,32.6
-Derechos humanos,N. Kirchner,Brasil,95,71.6,84.7
-Derechos humanos,N. Kirchner,China,95,63.2,74.2
-Derechos humanos,C. Fernández,EE.UU.,189,18.5,27.0
-Derechos humanos,C. Fernández,Brasil,190,82.1,91.1
-Derechos humanos,C. Fernández,China,190,70.0,76.6
-Derechos humanos,Macri,EE.UU.,87,27.6,34.5
-Derechos humanos,Macri,Brasil,87,90.8,95.4
-Derechos humanos,Macri,China,86,69.8,76.7
-Derechos humanos,A. Fernández,EE.UU.,14,28.6,39.3
-Derechos humanos,A. Fernández,Brasil,14,57.1,71.4
-Derechos humanos,A. Fernández,China,14,64.3,71.4
-Desarrollo económico,Alfonsín,EE.UU.,103,5.8,15.5
-Desarrollo económico,Alfonsín,Brasil,102,96.1,98.0
-Desarrollo económico,Alfonsín,China,102,91.2,95.6
-Desarrollo económico,Menem,EE.UU.,71,8.5,21.8
-Desarrollo económico,Menem,Brasil,71,78.9,89.4
-Desarrollo económico,Menem,China,70,72.9,86.4
-Desarrollo económico,De la Rúa,EE.UU.,8,0.0,0.0
-Desarrollo económico,De la Rúa,Brasil,8,100.0,100.0
-Desarrollo económico,De la Rúa,China,8,100.0,100.0
-Desarrollo económico,Transición 2002-03,EE.UU.,6,0.0,8.3
-Desarrollo económico,Transición 2002-03,Brasil,6,100.0,100.0
-Desarrollo económico,Transición 2002-03,China,6,100.0,100.0
-Desarrollo económico,N. Kirchner,EE.UU.,36,2.8,4.2
-Desarrollo económico,N. Kirchner,Brasil,36,100.0,100.0
-Desarrollo económico,N. Kirchner,China,36,97.2,98.6
-Desarrollo económico,C. Fernández,EE.UU.,84,23.8,28.0
-Desarrollo económico,C. Fernández,Brasil,83,100.0,100.0
-Desarrollo económico,C. Fernández,China,84,90.5,95.2
-Desarrollo económico,Macri,EE.UU.,55,25.5,29.1
-Desarrollo económico,Macri,Brasil,55,98.2,99.1
-Desarrollo económico,Macri,China,55,83.6,87.3
-Desarrollo económico,A. Fernández,EE.UU.,16,25.0,31.2
-Desarrollo económico,A. Fernández,Brasil,16,75.0,87.5
-Desarrollo económico,A. Fernández,China,16,62.5,75.0
+Armas nucleares,Alfonsín,EE.UU.,142,9.9,29.6
+Armas nucleares,Alfonsín,Brasil,140,80.0,90.0
+Armas nucleares,Alfonsín,China,127,57.5,78.3
+Armas nucleares,Menem,EE.UU.,121,29.8,52.1
+Armas nucleares,Menem,Brasil,119,61.3,79.4
+Armas nucleares,Menem,China,112,56.2,76.3
+Armas nucleares,De la Rúa,EE.UU.,21,33.3,47.6
+Armas nucleares,De la Rúa,Brasil,21,66.7,83.3
+Armas nucleares,De la Rúa,China,21,71.4,85.7
+Armas nucleares,Transición 2002-03,EE.UU.,12,8.3,25.0
+Armas nucleares,Transición 2002-03,Brasil,12,58.3,79.2
+Armas nucleares,Transición 2002-03,China,11,63.6,81.8
+Armas nucleares,N. Kirchner,EE.UU.,60,6.7,18.3
+Armas nucleares,N. Kirchner,Brasil,60,73.3,86.7
+Armas nucleares,N. Kirchner,China,59,69.5,84.7
+Armas nucleares,C. Fernández,EE.UU.,112,24.1,30.4
+Armas nucleares,C. Fernández,Brasil,112,81.2,90.6
+Armas nucleares,C. Fernández,China,111,69.4,83.8
+Armas nucleares,Macri,EE.UU.,52,19.2,27.9
+Armas nucleares,Macri,Brasil,52,78.8,89.4
+Armas nucleares,Macri,China,52,55.8,73.1
+Armas nucleares,A. Fernández,EE.UU.,83,21.7,30.7
+Armas nucleares,A. Fernández,Brasil,83,69.9,84.9
+Armas nucleares,A. Fernández,China,83,56.6,71.7
+Armas nucleares,Milei,EE.UU.,41,65.9,78.0
+Armas nucleares,Milei,Brasil,42,28.6,44.0
+Armas nucleares,Milei,China,42,35.7,52.4
+Colonialismo,Alfonsín,EE.UU.,89,7.9,32.0
+Colonialismo,Alfonsín,Brasil,89,97.8,98.9
+Colonialismo,Alfonsín,China,85,96.5,98.2
+Colonialismo,Menem,EE.UU.,91,5.5,30.2
+Colonialismo,Menem,Brasil,91,67.0,81.9
+Colonialismo,Menem,China,91,67.0,81.9
+Colonialismo,De la Rúa,EE.UU.,16,0.0,12.5
+Colonialismo,De la Rúa,Brasil,16,100.0,100.0
+Colonialismo,De la Rúa,China,16,100.0,100.0
+Colonialismo,Transición 2002-03,EE.UU.,8,0.0,12.5
+Colonialismo,Transición 2002-03,Brasil,8,100.0,100.0
+Colonialismo,Transición 2002-03,China,8,100.0,100.0
+Colonialismo,N. Kirchner,EE.UU.,44,2.3,28.4
+Colonialismo,N. Kirchner,Brasil,45,95.6,97.8
+Colonialismo,N. Kirchner,China,42,100.0,100.0
+Colonialismo,C. Fernández,EE.UU.,62,14.5,23.4
+Colonialismo,C. Fernández,Brasil,62,85.5,92.7
+Colonialismo,C. Fernández,China,62,85.5,92.7
+Colonialismo,Macri,EE.UU.,25,8.0,14.0
+Colonialismo,Macri,Brasil,25,88.0,94.0
+Colonialismo,Macri,China,24,87.5,93.8
+Colonialismo,A. Fernández,EE.UU.,34,0.0,7.4
+Colonialismo,A. Fernández,Brasil,34,73.5,86.8
+Colonialismo,A. Fernández,China,33,84.8,92.4
+Colonialismo,Milei,EE.UU.,21,19.0,26.2
+Colonialismo,Milei,Brasil,21,71.4,76.2
+Colonialismo,Milei,China,21,71.4,76.2
+Conflicto palestino,Alfonsín,EE.UU.,184,11.4,22.6
+Conflicto palestino,Alfonsín,Brasil,186,97.3,98.7
+Conflicto palestino,Alfonsín,China,186,95.2,97.6
+Conflicto palestino,Menem,EE.UU.,256,8.6,28.1
+Conflicto palestino,Menem,Brasil,255,77.6,88.8
+Conflicto palestino,Menem,China,255,74.9,87.5
+Conflicto palestino,De la Rúa,EE.UU.,45,4.4,17.8
+Conflicto palestino,De la Rúa,Brasil,45,82.2,91.1
+Conflicto palestino,De la Rúa,China,45,86.7,93.3
+Conflicto palestino,Transición 2002-03,EE.UU.,25,4.0,14.0
+Conflicto palestino,Transición 2002-03,Brasil,25,84.0,92.0
+Conflicto palestino,Transición 2002-03,China,25,88.0,94.0
+Conflicto palestino,N. Kirchner,EE.UU.,88,2.3,10.8
+Conflicto palestino,N. Kirchner,Brasil,88,93.2,96.6
+Conflicto palestino,N. Kirchner,China,88,92.0,96.0
+Conflicto palestino,C. Fernández,EE.UU.,163,0.0,8.6
+Conflicto palestino,C. Fernández,Brasil,163,94.5,97.2
+Conflicto palestino,C. Fernández,China,163,94.5,97.2
+Conflicto palestino,Macri,EE.UU.,64,0.0,9.4
+Conflicto palestino,Macri,Brasil,64,87.5,92.2
+Conflicto palestino,Macri,China,64,87.5,93.8
+Conflicto palestino,A. Fernández,EE.UU.,60,0.0,7.5
+Conflicto palestino,A. Fernández,Brasil,60,48.3,71.7
+Conflicto palestino,A. Fernández,China,60,90.0,95.0
+Conflicto palestino,Milei,EE.UU.,35,68.6,78.6
+Conflicto palestino,Milei,Brasil,35,11.4,18.6
+Conflicto palestino,Milei,China,35,11.4,18.6
+Control de armas y desarme,Alfonsín,EE.UU.,256,13.7,31.2
+Control de armas y desarme,Alfonsín,Brasil,254,81.9,90.9
+Control de armas y desarme,Alfonsín,China,225,67.6,83.6
+Control de armas y desarme,Menem,EE.UU.,221,30.8,54.5
+Control de armas y desarme,Menem,Brasil,219,72.1,85.4
+Control de armas y desarme,Menem,China,207,65.2,81.6
+Control de armas y desarme,De la Rúa,EE.UU.,39,35.9,57.7
+Control de armas y desarme,De la Rúa,Brasil,39,79.5,89.7
+Control de armas y desarme,De la Rúa,China,39,59.0,79.5
+Control de armas y desarme,Transición 2002-03,EE.UU.,22,18.2,40.9
+Control de armas y desarme,Transición 2002-03,Brasil,22,68.2,84.1
+Control de armas y desarme,Transición 2002-03,China,21,57.1,78.6
+Control de armas y desarme,N. Kirchner,EE.UU.,115,13.0,26.5
+Control de armas y desarme,N. Kirchner,Brasil,115,79.1,89.6
+Control de armas y desarme,N. Kirchner,China,112,70.5,85.3
+Control de armas y desarme,C. Fernández,EE.UU.,183,32.2,41.0
+Control de armas y desarme,C. Fernández,Brasil,183,88.0,94.0
+Control de armas y desarme,C. Fernández,China,177,76.8,87.9
+Control de armas y desarme,Macri,EE.UU.,88,29.5,39.8
+Control de armas y desarme,Macri,Brasil,88,87.5,93.8
+Control de armas y desarme,Macri,China,86,66.3,78.5
+Control de armas y desarme,A. Fernández,EE.UU.,146,34.9,43.2
+Control de armas y desarme,A. Fernández,Brasil,145,81.4,90.7
+Control de armas y desarme,A. Fernández,China,144,63.9,75.0
+Control de armas y desarme,Milei,EE.UU.,74,59.5,73.0
+Control de armas y desarme,Milei,Brasil,74,44.6,58.8
+Control de armas y desarme,Milei,China,74,40.5,57.4
+Derechos humanos,Alfonsín,EE.UU.,118,6.8,23.7
+Derechos humanos,Alfonsín,Brasil,119,92.4,95.8
+Derechos humanos,Alfonsín,China,116,89.7,94.8
+Derechos humanos,Menem,EE.UU.,165,38.2,56.4
+Derechos humanos,Menem,Brasil,164,65.2,79.9
+Derechos humanos,Menem,China,164,40.2,60.7
+Derechos humanos,De la Rúa,EE.UU.,50,30.0,48.0
+Derechos humanos,De la Rúa,Brasil,50,78.0,88.0
+Derechos humanos,De la Rúa,China,50,40.0,64.0
+Derechos humanos,Transición 2002-03,EE.UU.,25,20.0,32.0
+Derechos humanos,Transición 2002-03,Brasil,25,88.0,94.0
+Derechos humanos,Transición 2002-03,China,25,60.0,78.0
+Derechos humanos,N. Kirchner,EE.UU.,98,23.5,34.2
+Derechos humanos,N. Kirchner,Brasil,98,75.5,87.2
+Derechos humanos,N. Kirchner,China,98,64.3,76.0
+Derechos humanos,C. Fernández,EE.UU.,170,20.6,30.9
+Derechos humanos,C. Fernández,Brasil,171,80.1,90.1
+Derechos humanos,C. Fernández,China,171,67.8,75.1
+Derechos humanos,Macri,EE.UU.,85,28.2,35.3
+Derechos humanos,Macri,Brasil,85,91.8,95.9
+Derechos humanos,Macri,China,84,69.0,75.6
+Derechos humanos,A. Fernández,EE.UU.,75,22.7,30.7
+Derechos humanos,A. Fernández,Brasil,76,51.3,71.1
+Derechos humanos,A. Fernández,China,76,68.4,75.0
+Derechos humanos,Milei,EE.UU.,60,71.7,76.7
+Derechos humanos,Milei,Brasil,60,28.3,38.3
+Derechos humanos,Milei,China,59,18.6,25.4
+Desarrollo económico,Alfonsín,EE.UU.,110,4.5,18.2
+Desarrollo económico,Alfonsín,Brasil,108,96.3,98.1
+Desarrollo económico,Alfonsín,China,109,92.7,96.3
+Desarrollo económico,Menem,EE.UU.,67,6.0,23.1
+Desarrollo económico,Menem,Brasil,67,76.1,88.1
+Desarrollo económico,Menem,China,67,70.1,85.1
+Desarrollo económico,De la Rúa,EE.UU.,16,6.2,12.5
+Desarrollo económico,De la Rúa,Brasil,16,87.5,93.8
+Desarrollo económico,De la Rúa,China,16,87.5,93.8
+Desarrollo económico,Transición 2002-03,EE.UU.,8,0.0,6.2
+Desarrollo económico,Transición 2002-03,Brasil,8,87.5,93.8
+Desarrollo económico,Transición 2002-03,China,8,87.5,93.8
+Desarrollo económico,N. Kirchner,EE.UU.,41,2.4,2.4
+Desarrollo económico,N. Kirchner,Brasil,41,90.2,95.1
+Desarrollo económico,N. Kirchner,China,41,97.6,98.8
+Desarrollo económico,C. Fernández,EE.UU.,99,15.2,20.7
+Desarrollo económico,C. Fernández,Brasil,98,98.0,99.0
+Desarrollo económico,C. Fernández,China,99,92.9,96.5
+Desarrollo económico,Macri,EE.UU.,71,14.1,19.7
+Desarrollo económico,Macri,Brasil,70,94.3,96.4
+Desarrollo económico,Macri,China,71,90.1,91.5
+Desarrollo económico,A. Fernández,EE.UU.,75,25.3,28.7
+Desarrollo económico,A. Fernández,Brasil,75,84.0,90.0
+Desarrollo económico,A. Fernández,China,75,84.0,85.3
+Desarrollo económico,Milei,EE.UU.,71,62.0,68.3
+Desarrollo económico,Milei,Brasil,71,32.4,41.5
+Desarrollo económico,Milei,China,71,29.6,39.4

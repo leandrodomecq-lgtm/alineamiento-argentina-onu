@@ -10,7 +10,7 @@ Brasil y China:
 
 En ambos casos, si alguno de los dos países no votó, esa votación se excluye del par.
 Los resultados se expresan en porcentaje (0 a 100) y se calculan por año, por gobierno,
-solo para votos clave y por tema. Se guardan en outputs/tablas (CSV + Excel).
+solo para votos clave (hasta 2019) y por tema. Se guardan en outputs/tablas (CSV + Excel).
 """
 
 import pandas as pd
@@ -24,8 +24,15 @@ CARPETA_TABLAS = RAIZ / "outputs" / "tablas"
 #   sí-sí = 1 - 0 = 1;  sí-abstención = 1 - 0,5 = 0,5;  sí-no = 1 - 1 = 0.
 ESCALA = {"yes": 1.0, "abstain": 0.5, "no": 0.0}
 
+# Etiquetas de los recortes "período completo".
+PERIODO = "1983-2026"
+PERIODO_CLAVE = "1983-2019"
 
-CONTEXTO = ["rcid", "fecha", "anio", "gobierno", "importantvote"]
+# Control de calidad: votos emitidos por Argentina desde el 10/12/1983 (sin contar "X").
+VOTOS_ARGENTINA_ESPERADOS = 3893
+
+
+CONTEXTO = ["undl_id", "fecha", "anio", "gobierno", "importantvote"]
 
 
 def votos_a_formato_largo(base, extra=()):
@@ -84,6 +91,7 @@ def calcular_tablas(base, temas_largo):
     # En temas_largo cada votación aparece una vez por tema, así que una votación
     # con dos temas suma en los dos.
     largo_temas = votos_a_formato_largo(temas_largo, extra=["tema"])
+    # Votos clave: solo hay dato hasta 2019 (importantvote es NaN desde 2020).
     clave = largo[largo["importantvote"] == 1]
 
     # Para el gráfico anual: fecha promedio de las votaciones de cada año. La AG vota
@@ -101,8 +109,8 @@ def calcular_tablas(base, temas_largo):
         "tema_anual": resumir(largo_temas, ["tema", "anio"]),
         "tema_gobierno": resumir(largo_temas, ["tema", "gobierno"]),
         "tema_periodo": resumir(largo_temas, ["tema"]),
-        "clave_periodo": resumir(clave.assign(periodo="1983-2020"), ["periodo"]),
-        "total_periodo": resumir(largo.assign(periodo="1983-2020"), ["periodo"]),
+        "clave_periodo": resumir(clave.assign(periodo=PERIODO_CLAVE), ["periodo"]),
+        "total_periodo": resumir(largo.assign(periodo=PERIODO), ["periodo"]),
     }
 
 
@@ -127,14 +135,19 @@ HOJAS_EXCEL = {
 }
 
 NOTAS_EXCEL = [
-    ["Alineamiento de Argentina en la Asamblea General de la ONU (10/12/1983 - 14/01/2020)"],
-    ["Fuente: Voeten, Strezhnev y Bailey, United Nations General Assembly Voting Data, Harvard Dataverse (CC0)."],
+    ["Alineamiento de Argentina en la Asamblea General de la ONU (10/12/1983 - 17/09/2026)"],
+    ["Fuente: UN Dag Hammarskjöld Library, United Nations General Assembly Voting Data, versión 6 (oct. 2026),"
+     " https://digitallibrary.un.org/record/4060887. Uso no comercial, con atribución."],
+    ["Unidad: votación final de cada resolución aprobada por votación registrada (no incluye párrafos,"
+     " enmiendas ni proyectos rechazados)."],
     ["Coincidencia: % de votaciones en que Argentina y el otro país votaron igual."],
     ["Acuerdo: igual = 1, uno se abstiene = 0,5, votos opuestos = 0; promedio en %."],
     ["Se excluyen las votaciones en que alguno de los dos países no votó."],
     ["Columnas 'n ...': cantidad de votaciones comparables. Con n bajo, el porcentaje es poco estable."],
-    ["Votos clave: importantvote = 1 (lista del Departamento de Estado de EE.UU.)."],
-    ["Una votación con varios temas cuenta en cada uno de sus temas."],
+    ["Votos clave: lista del Departamento de Estado de EE.UU., tomada de la base de Voeten, Strezhnev y"
+     " Bailey (Harvard Dataverse, CC0). Solo hasta 2019."],
+    ["Temas: clasificación propia por palabras clave en descriptores, agenda y título (ver hoja 'Validación temas')."],
+    ["Una votación con varios temas cuenta en cada uno de sus temas. 2026: datos parciales (hasta el 17/09)."],
 ]
 
 
@@ -150,7 +163,7 @@ def a_formato_ancho(tabla, valor):
     return ancho
 
 
-def guardar_tablas(tablas):
+def guardar_tablas(tablas, validacion_temas):
     """Guarda cada tabla como CSV y arma un Excel con una hoja por indicador."""
     CARPETA_TABLAS.mkdir(parents=True, exist_ok=True)
 
@@ -158,6 +171,7 @@ def guardar_tablas(tablas):
     # utf-8-sig agrega una marca que hace que Excel lea bien los acentos.
     for nombre, tabla in tablas.items():
         tabla.to_csv(CARPETA_TABLAS / f"{nombre}.csv", index=False, encoding="utf-8-sig")
+    validacion_temas.to_csv(CARPETA_TABLAS / "validacion_temas.csv", index=False, encoding="utf-8-sig")
 
     # Excel en formato "ancho": más cómodo para leer a simple vista.
     ruta_excel = CARPETA_TABLAS / "indicadores_alineamiento_argentina.xlsx"
@@ -165,6 +179,7 @@ def guardar_tablas(tablas):
         pd.DataFrame(NOTAS_EXCEL).to_excel(escritor, sheet_name="Notas", index=False, header=False)
         for hoja, (origen, valor) in HOJAS_EXCEL.items():
             a_formato_ancho(tablas[origen], valor).to_excel(escritor, sheet_name=hoja, index=False)
+        validacion_temas.to_excel(escritor, sheet_name="Validación temas", index=False)
     return ruta_excel
 
 
@@ -172,7 +187,9 @@ def verificar(base, tablas):
     """Controles de calidad. Si algo falla, el programa se detiene con un mensaje."""
     # 1) Votos de Argentina en el período analizado (lo verificado en la exploración).
     votos_arg = base["Argentina"].notna().sum()
-    assert votos_arg == 3488, f"Argentina tiene {votos_arg} votos en el período, se esperaban 3488"
+    assert votos_arg == VOTOS_ARGENTINA_ESPERADOS, (
+        f"Argentina tiene {votos_arg} votos en el período, se esperaban {VOTOS_ARGENTINA_ESPERADOS}"
+    )
 
     for nombre, t in tablas.items():
         # 2) Todos los porcentajes entre 0 y 100.

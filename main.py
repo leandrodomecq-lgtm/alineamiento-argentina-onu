@@ -23,8 +23,8 @@ def main():
     sys.stdout.reconfigure(encoding="utf-8")
 
     print("1. Cargando y limpiando datos...")
-    base, temas_largo = construir_base()
-    print(f"   {len(base)} votaciones desde el 10/12/1983 (verificado: Argentina = 6.133 votos en toda la base)")
+    base, temas_largo, validacion_temas = construir_base()
+    print(f"   {len(base)} resoluciones votadas desde el 10/12/1983 (de 5.730 en toda la base, 1946-2026)")
 
     print("2. Calculando indicadores...")
     tablas = calcular_tablas(base, temas_largo)
@@ -36,8 +36,11 @@ def main():
         print(f"   Votaciones comparables con {pais}: {n}")
 
     print("4. Guardando tablas...")
-    ruta_excel = guardar_tablas(tablas)
-    print(f"   {len(tablas)} CSV y {ruta_excel.name}")
+    ruta_excel = guardar_tablas(tablas, validacion_temas)
+    print(f"   {len(tablas) + 1} CSV y {ruta_excel.name}")
+    print("   Coincidencia de la clasificación de temas con Voeten (F1, 1983-2019):")
+    for _, fila in validacion_temas.iterrows():
+        print(f"   - {fila['tema']}: {fila['f1']:.2f}")
 
     print("5. Generando gráficos...")
     for ruta in generar_graficos(tablas):

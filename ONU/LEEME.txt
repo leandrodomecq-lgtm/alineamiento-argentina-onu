@@ -1,15 +1,27 @@
-Votaciones nominales de la Asamblea General de la ONU (1946 - enero 2020)
-Fuente: Erik Voeten, Anton Strezhnev y Michael Bailey, "United Nations General Assembly Voting Data", Harvard Dataverse (CC0, dominio publico),
-en la version procesada por el paquete de R "unvotes" (David Robinson), datos descargados de Dataverse en febrero de 2021.
+Votaciones nominales de la Asamblea General de la ONU
 
-Archivos (se unen por la columna rcid = id de la votacion):
-- un_votes.csv            Una fila por pais y votacion. Columnas: rcid, country, country_code, vote (yes / no / abstain).
-- un_roll_calls.csv       Una fila por votacion. Columnas: rcid, session (sesion de la AG), importantvote (1 = voto clave segun el Depto. de Estado de EE.UU.),
-                          date, unres (codigo de resolucion), amend (enmienda), para (votacion de un parrafo), short (titulo corto), descr (descripcion).
-- un_roll_call_issues.csv Tema de cada votacion. Columnas: rcid, short_name, issue
-                          (me = conflicto palestino, nu = armas nucleares, di = desarme, hr = derechos humanos, co = colonialismo, ec = desarrollo economico).
-                          Muchas votaciones no tienen tema y algunas tienen mas de uno.
+1) Fuente principal (la que usa el analisis)
+United Nations Dag Hammarskjold Library, "United Nations General Assembly Voting Data: resolutions 1 (11 December 1946)
+to 81/1 (17 September 2026)", version 6 (15/10/2026), https://digitallibrary.un.org/record/4060887
+Licencia: Copyright, United Nations; uso no comercial, con atribucion.
 
-Notas:
-- Las ausencias no figuran como fila: si un pais no aparece en una votacion, no voto o estuvo ausente.
-- Para 2020-2025 hay que completar con la base de GESIS (UNGA Resolutions: Voting Data and Issue Categories).
+La base completa (~370 MB) no esta en el repositorio: se descarga en ONU/undl/ con "python src/datos_onu.py".
+Este script genera los dos extractos que usa el analisis:
+- onu_resoluciones.csv    Una fila por resolucion votada. Columnas: undl_id (id en la biblioteca de la ONU), date, session,
+                          resolution (simbolo, ej. A/RES/79/81), draft, title, agenda_title (tema de agenda), subjects
+                          (descriptores tematicos separados por "|"), total_yes, total_no, total_abstentions,
+                          total_non_voting, total_ms.
+- onu_votos_4paises.csv   Voto de Argentina (ARG), EE.UU. (USA), Brasil (BRA) y China (CHN) en cada resolucion.
+                          Columnas: undl_id, ms_code, ms_vote (Y = si, N = no, A = abstencion, X = no voto).
+Solo incluye la votacion final de resoluciones aprobadas por votacion registrada (no votaciones por parrafo,
+enmiendas ni proyectos rechazados).
+
+2) Fuente complementaria (votos clave hasta 2019 y validacion de temas)
+Erik Voeten, Anton Strezhnev y Michael Bailey, "United Nations General Assembly Voting Data", Harvard Dataverse (CC0),
+en la version procesada por el paquete de R "unvotes" (David Robinson), datos descargados en febrero de 2021 (1946 - enero 2020).
+- un_roll_calls.csv       Una fila por votacion. Columnas: rcid, session, importantvote (1 = voto clave segun el Depto. de
+                          Estado de EE.UU.), date, unres (codigo de resolucion), amend, para, short, descr.
+- un_roll_call_issues.csv Tema de cada votacion. Columnas: rcid, short_name, issue (me = conflicto palestino,
+                          nu = armas nucleares, di = desarme, hr = derechos humanos, co = colonialismo,
+                          ec = desarrollo economico).
+- un_votes.csv            Una fila por pais y votacion (referencia; el analisis actual no lo usa).

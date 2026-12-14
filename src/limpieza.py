@@ -1,17 +1,20 @@
 """
 limpieza.py
 -----------
-Carga los tres CSV de votaciones de la Asamblea General de la ONU, corrige los tipos
-de datos, une las tablas por `rcid` y agrega dos columnas nuevas: el año y el
-gobierno argentino en funciones en la fecha de cada votación.
+Carga los extractos de la base oficial de votaciones de la Asamblea General de la ONU
+(Biblioteca Dag Hammarskjöld; ver datos_onu.py), corrige los tipos de datos y agrega:
+el año, el gobierno argentino en funciones, los temas (temas.py) y la marca de voto
+clave (tomada de la base de Voeten, que llega hasta 2019).
 
-Resultado principal: `construir_base()` devuelve una tabla con UNA FILA POR VOTACIÓN
-(desde la asunción de Alfonsín) y una columna con el voto de cada país analizado.
+Resultado principal: `construir_base()` devuelve una tabla con UNA FILA POR RESOLUCIÓN
+votada (desde la asunción de Alfonsín) y una columna con el voto de cada país analizado.
 """
 
 from pathlib import Path
 
 import pandas as pd
+
+from temas import clasificar, cruzar_con_voeten, validar_contra_voeten
 
 # --- Rutas -------------------------------------------------------------------
 # Path(__file__) es la ruta de este archivo; .parents[1] sube a la carpeta del proyecto.
@@ -20,14 +23,18 @@ RAIZ = Path(__file__).resolve().parents[1]
 CARPETA_DATOS = RAIZ / "ONU"
 
 # --- Parámetros del análisis ---------------------------------------------------
-# Nombre del país en la base (en inglés) -> nombre para mostrar en tablas y gráficos.
+# Código ISO del país en la base -> nombre para mostrar en tablas y gráficos.
 PAISES = {
-    "Argentina": "Argentina",
-    "United States": "EE.UU.",
-    "Brazil": "Brasil",
-    "China": "China",
+    "ARG": "Argentina",
+    "USA": "EE.UU.",
+    "BRA": "Brasil",
+    "CHN": "China",
 }
 SOCIOS = ["EE.UU.", "Brasil", "China"]  # países con los que comparamos a Argentina
+
+# Votos de la base de la ONU. "X" = no votó (ausente o sin derecho a voto): se trata
+# como dato faltante, igual que una ausencia.
+VOTOS = {"Y": "yes", "N": "no", "A": "abstain"}
 
 # Gobiernos con su fecha de asunción. Cada votación se asigna al gobierno que estaba
 # en funciones ese día. El último gobierno llega hasta el final de los datos.
@@ -40,118 +47,125 @@ GOBIERNOS = [
     ("C. Fernández", "2007-12-10"),
     ("Macri", "2015-12-10"),
     ("A. Fernández", "2019-12-10"),
+    ("Milei", "2023-12-10"),
 ]
 INICIO_ANALISIS = pd.Timestamp(GOBIERNOS[0][1])
 
-# Códigos de tema de la base -> nombre en español.
-TEMAS = {
-    "me": "Conflicto palestino",
-    "nu": "Armas nucleares",
-    "di": "Control de armas y desarme",
-    "hr": "Derechos humanos",
-    "co": "Colonialismo",
-    "ec": "Desarrollo económico",
-}
+# Los votos clave (lista del Departamento de Estado de EE.UU.) vienen de la base de
+# Voeten, que termina en enero de 2020. Después de esta fecha no hay dato.
+FIN_VOTOS_CLAVE = pd.Timestamp("2019-12-31")
 
-# Control de calidad: votos de Argentina en toda la base (1946-2020).
-TOTAL_ARGENTINA_ESPERADO = 6133
+# Controles de calidad (verificados al explorar la versión 6 de la base, oct. 2026).
+TOTAL_RESOLUCIONES_ESPERADO = 5730  # resoluciones votadas en toda la base (1946-2026)
+TOTAL_ARGENTINA_ESPERADO = 5730  # filas de Argentina: una por resolución (incluye "X")
 
 
 def cargar_datos():
-    """Lee los tres CSV tal como vienen y devuelve tres DataFrames."""
-    votos = pd.read_csv(CARPETA_DATOS / "un_votes.csv")
-    votaciones = pd.read_csv(CARPETA_DATOS / "un_roll_calls.csv")
-    temas = pd.read_csv(CARPETA_DATOS / "un_roll_call_issues.csv")
-    return votos, votaciones, temas
+    """Lee los extractos de la ONU y las tablas de Voeten que se usan para votos clave."""
+    resoluciones = pd.read_csv(CARPETA_DATOS / "onu_resoluciones.csv", keep_default_na=False,
+                               na_values={"session": [""]})
+    votos = pd.read_csv(CARPETA_DATOS / "onu_votos_4paises.csv")
+    voeten = pd.read_csv(CARPETA_DATOS / "un_roll_calls.csv")
+    temas_voeten = pd.read_csv(CARPETA_DATOS / "un_roll_call_issues.csv")
+    return resoluciones, votos, voeten, temas_voeten
 
 
-def limpiar(votos, votaciones, temas):
-    """Corrige los tipos de datos y agrega año y gobierno a cada votación."""
+def limpiar(resoluciones, votos):
+    """Corrige los tipos de datos y agrega año y gobierno a cada resolución."""
     # .copy() evita modificar los DataFrames originales por accidente.
+    resoluciones = resoluciones.copy()
     votos = votos.copy()
-    votaciones = votaciones.copy()
-    temas = temas.copy()
 
-    # 1) rcid viene como decimal en un_votes (3.0). Antes de convertir a entero
-    #    comprobamos que no haya decimales "reales" (por ejemplo 3.5).
-    assert (votos["rcid"] % 1 == 0).all(), "Hay rcid con decimales reales"
-    votos["rcid"] = votos["rcid"].astype(int)
+    # 1) La fecha viene como texto: la convertimos a tipo fecha (datetime).
+    resoluciones["date"] = pd.to_datetime(resoluciones["date"])
 
-    # 2) La fecha viene como texto: la convertimos a tipo fecha (datetime).
-    votaciones["date"] = pd.to_datetime(votaciones["date"])
+    # 2) Columna de año (año calendario de la votación).
+    resoluciones["anio"] = resoluciones["date"].dt.year
 
-    # 3) importantvote tiene 605 valores vacíos (NaN). Los tomamos como "no clave" (0):
-    #    solo se consideran clave las votaciones marcadas explícitamente con 1.
-    votaciones["importantvote"] = votaciones["importantvote"].fillna(0).astype(int)
-    votaciones["session"] = votaciones["session"].astype(int)
-
-    # 4) Columna de año (año calendario de la votación).
-    votaciones["anio"] = votaciones["date"].dt.year
-
-    # 5) Columna de gobierno. pd.cut reparte cada fecha en un intervalo:
+    # 3) Columna de gobierno. pd.cut reparte cada fecha en un intervalo:
     #    [asunción de un gobierno, asunción del siguiente). right=False hace que
     #    el día de la asunción ya cuente para el gobierno entrante.
     cortes = [pd.Timestamp(fecha) for _, fecha in GOBIERNOS] + [pd.Timestamp.max]
     nombres = [nombre for nombre, _ in GOBIERNOS]
-    votaciones["gobierno"] = pd.cut(
-        votaciones["date"], bins=cortes, labels=nombres, right=False
+    resoluciones["gobierno"] = pd.cut(
+        resoluciones["date"], bins=cortes, labels=nombres, right=False
     )
     # Las votaciones anteriores a 1983-12-10 quedan con gobierno vacío (NaN).
 
-    # 6) Temas: nombre en español.
-    temas["tema"] = temas["short_name"].map(TEMAS)
+    # 4) Votos: Y/N/A -> yes/no/abstain. "X" (no votó) queda como NaN.
+    assert set(votos["ms_vote"]) <= {"Y", "N", "A", "X"}, "Hay códigos de voto inesperados"
+    votos["vote"] = votos["ms_vote"].map(VOTOS)
+    votos["pais"] = votos["ms_code"].map(PAISES)
 
-    return votos, votaciones, temas
+    return resoluciones, votos
 
 
-def verificar_total_argentina(votos):
-    """Control de calidad: Argentina debe tener 6.133 votos en toda la base."""
-    total = (votos["country"] == "Argentina").sum()
-    assert total == TOTAL_ARGENTINA_ESPERADO, (
-        f"Argentina tiene {total} votos, se esperaban {TOTAL_ARGENTINA_ESPERADO}"
+def verificar_totales(resoluciones, votos):
+    """Control de calidad: tamaño de la base y una fila por país y resolución."""
+    assert len(resoluciones) == TOTAL_RESOLUCIONES_ESPERADO, (
+        f"Hay {len(resoluciones)} resoluciones, se esperaban {TOTAL_RESOLUCIONES_ESPERADO}"
     )
-    return total
+    assert resoluciones["undl_id"].is_unique, "Hay resoluciones repetidas"
+    total_arg = (votos["ms_code"] == "ARG").sum()
+    assert total_arg == TOTAL_ARGENTINA_ESPERADO, (
+        f"Argentina tiene {total_arg} filas, se esperaban {TOTAL_ARGENTINA_ESPERADO}"
+    )
+    assert not votos.duplicated(["undl_id", "ms_code"]).any(), "Hay votos repetidos"
 
 
 def construir_base():
     """
-    Devuelve (base, temas_largo):
+    Devuelve (base, temas_largo, validacion_temas):
 
-    - base: una fila por votación desde 1983-12-10, con columnas de contexto
-      (rcid, fecha, anio, gobierno, importantvote) y una columna por país con su voto
-      ("yes", "no", "abstain" o NaN si no votó).
-    - temas_largo: una fila por votación y tema. Una votación con dos temas aparece
-      dos veces; una votación sin tema no aparece.
+    - base: una fila por resolución desde 1983-12-10, con columnas de contexto
+      (undl_id, fecha, anio, gobierno, importantvote, titulo) y una columna por país
+      con su voto ("yes", "no", "abstain" o NaN si no votó). importantvote es NaN
+      desde 2020 (no hay dato).
+    - temas_largo: una fila por resolución y tema. Una resolución con dos temas
+      aparece dos veces; una resolución sin tema no aparece.
+    - validacion_temas: comparación de la clasificación de temas con la de Voeten.
     """
-    votos, votaciones, temas = limpiar(*cargar_datos())
-    verificar_total_argentina(votos)
+    resoluciones, votos, voeten, temas_voeten = cargar_datos()
+    verificar_totales(resoluciones, votos)
+    resoluciones, votos = limpiar(resoluciones, votos)
 
-    # Nos quedamos solo con los cuatro países y les ponemos el nombre en español.
-    votos = votos[votos["country"].isin(PAISES)].copy()
-    votos["pais"] = votos["country"].map(PAISES)
+    # pivot: pasa de formato "largo" (una fila por país y resolución) a "ancho"
+    # (una fila por resolución, una columna por país). Si un país no votó, queda NaN.
+    ancho = votos.pivot(index="undl_id", columns="pais", values="vote").reset_index()
+    ancho.columns.name = None
 
-    # pivot: pasa de formato "largo" (una fila por país y votación) a "ancho"
-    # (una fila por votación, una columna por país). Si un país no votó, queda NaN.
-    ancho = votos.pivot(index="rcid", columns="pais", values="vote").reset_index()
+    # Votos clave: se buscan las resoluciones en la base de Voeten. Las de hasta 2019
+    # que no aparecen ahí (3%) se toman como "no clave"; desde 2020 no hay dato.
+    clave, temas_voeten_largo = cruzar_con_voeten(resoluciones, voeten, temas_voeten)
+    resoluciones["importantvote"] = resoluciones["undl_id"].map(clave)
+    hasta_2019 = resoluciones["date"] <= FIN_VOTOS_CLAVE
+    resoluciones.loc[hasta_2019, "importantvote"] = resoluciones.loc[hasta_2019, "importantvote"].fillna(0)
 
-    # Unimos con la información de cada votación. how="left" parte de la tabla de
-    # votaciones: así también quedan las votaciones donde Argentina estuvo ausente.
-    columnas = ["rcid", "date", "anio", "gobierno", "session", "importantvote", "short"]
-    base = votaciones[columnas].merge(ancho, on="rcid", how="left")
-    base = base.rename(columns={"date": "fecha", "short": "titulo"})
+    columnas = ["undl_id", "date", "anio", "gobierno", "session", "importantvote", "resolution", "title"]
+    base = resoluciones[columnas].merge(ancho, on="undl_id", how="left")
+    base = base.rename(columns={"date": "fecha", "title": "titulo", "resolution": "simbolo"})
 
     # Período de análisis: desde la asunción de Alfonsín.
     base = base[base["fecha"] >= INICIO_ANALISIS].reset_index(drop=True)
 
-    # Tabla de temas para el análisis temático (inner = solo votaciones con tema).
-    temas_largo = base.merge(temas[["rcid", "tema"]], on="rcid", how="inner")
+    # Temas por palabras clave, sobre todas las resoluciones del período.
+    temas = clasificar(resoluciones[resoluciones["undl_id"].isin(base["undl_id"])])
+    temas_largo = base.merge(temas[["undl_id", "tema"]], on="undl_id", how="inner")
 
-    return base, temas_largo
+    # Validación de los temas contra Voeten (resoluciones del período que están en las dos).
+    comunes = clave.index.intersection(base["undl_id"])
+    validacion = validar_contra_voeten(temas, temas_voeten_largo, comunes)
+
+    return base, temas_largo, validacion
 
 
 if __name__ == "__main__":
     # Permite correr este archivo solo, para revisar la base limpia.
-    base, temas_largo = construir_base()
-    print(f"Votaciones desde {INICIO_ANALISIS.date()}: {len(base)}")
+    import sys
+
+    sys.stdout.reconfigure(encoding="utf-8")
+    base, temas_largo, validacion = construir_base()
+    print(f"Resoluciones desde {INICIO_ANALISIS.date()}: {len(base)}")
     print(f"Votos emitidos por Argentina: {base['Argentina'].notna().sum()}")
     print(base.groupby("gobierno", observed=True)["Argentina"].count())
+    print(validacion.to_string(index=False))

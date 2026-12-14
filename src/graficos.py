@@ -1,14 +1,17 @@
 """
 graficos.py
 -----------
-Genera tres gráficos PNG en outputs/graficos a partir de las tablas de analisis.py:
+Genera cuatro gráficos PNG en outputs/graficos a partir de las tablas de analisis.py:
 
 1. Línea de coincidencia anual de Argentina con EE.UU., Brasil y China, con bandas
    que marcan cada gobierno.
 2. Barras de coincidencia por gobierno.
 3. Mapa de calor tema x gobierno de la coincidencia con EE.UU.
+4. Pendientes 1983-2023 vs. Milei: voto con la mayoría de la Asamblea y coincidencia
+   con cada país.
 
-Formato pensado para LinkedIn: 16:9, alta resolución y letra grande.
+Los tres primeros son 16:9; el cuarto es vertical (4:5, 1080 x 1350 px), el formato
+que más espacio ocupa en el feed de LinkedIn en el celular. Alta resolución y letra grande.
 """
 
 import matplotlib
@@ -27,6 +30,9 @@ CARPETA_GRAFICOS = RAIZ / "outputs" / "graficos"
 # Colores fijos por país (siempre el mismo color para el mismo país). Son los tres
 # primeros de una paleta probada para que se distingan también con daltonismo.
 COLORES = {"EE.UU.": "#257de0", "Brasil": "#f47230", "China": "#00b894"}
+# El voto con la mayoría de la Asamblea es otro tipo de indicador (no compara con un
+# país), así que no lleva un color de país: va en gris oscuro y con línea punteada.
+COLOR_MAYORIA = "#4d4d4d"
 TEXTO = "#191919"
 TEXTO_SECUNDARIO = "#666666"
 GRILLA = "#e6e6e6"
@@ -226,10 +232,100 @@ def grafico_calor_temas(tema_gobierno, pais="EE.UU."):
     return _guardar(fig, "3_calor_temas_eeuu.png")
 
 
+def _separar_etiquetas(valores, distancia):
+    """
+    Posiciones verticales para etiquetas que no se pisen: si dos valores están a
+    menos de `distancia`, las separa lo justo, sin alejarlas más de lo necesario.
+    Devuelve las posiciones en el mismo orden que `valores`.
+    """
+    orden = sorted(range(len(valores)), key=lambda i: valores[i])
+    pos = [float(valores[i]) for i in orden]
+    for _ in range(50):  # unas pocas pasadas alcanzan para converger
+        movido = False
+        for k in range(1, len(pos)):
+            falta = distancia - (pos[k] - pos[k - 1])
+            if falta > 1e-9:
+                pos[k - 1] -= falta / 2
+                pos[k] += falta / 2
+                movido = True
+        if not movido:
+            break
+    resultado = [0.0] * len(valores)
+    for k, i in enumerate(orden):
+        resultado[i] = pos[k]
+    return resultado
+
+
+def grafico_pendientes_etapa(etapa, mayoria_etapa):
+    """
+    Dos columnas (1983-2023 y Milei) unidas por una línea por indicador:
+    voto de Argentina con la mayoría de la Asamblea y coincidencia con cada país.
+    """
+    antes, milei = etapa["etapa"].cat.categories
+    arg = mayoria_etapa[mayoria_etapa["pais"] == "Argentina"].set_index("etapa")["con_mayoria_pct"]
+    series = [("Mayoría de la Asamblea", arg[antes], arg[milei], COLOR_MAYORIA, "--")]
+    for pais in SOCIOS:
+        fila = etapa[etapa["pais"] == pais].set_index("etapa")["coincidencia_pct"]
+        series.append((pais, fila[antes], fila[milei], COLORES[pais], "-"))
+
+    fig = plt.figure(figsize=(8, 10), dpi=135)  # 1080 x 1350 px
+    ax = fig.add_axes([0.12, 0.18, 0.36, 0.52])
+    x0, x1 = 0, 1
+    for nombre, v0, v1, color, estilo in series:
+        ax.plot([x0, x1], [v0, v1], color=color, lw=3, ls=estilo, zorder=3,
+                solid_capstyle="round", dash_capstyle="round")
+        # Puntos con un anillo blanco, para que se vean bien donde las líneas se cruzan.
+        ax.scatter([x0, x1], [v0, v1], s=110, color=color, edgecolor="white", linewidth=2, zorder=4)
+
+    # Etiquetas: a la izquierda, el valor; a la derecha, el valor y el nombre (ahí
+    # hay lugar para "Mayoría de la Asamblea"). Se separan si quedan muy juntas
+    # (Brasil y la mayoría arrancan a 1,5 puntos).
+    izq = _separar_etiquetas([v0 for _, v0, _, _, _ in series], 5)
+    der = _separar_etiquetas([v1 for _, _, v1, _, _ in series], 5)
+    for (nombre, v0, v1, color, _), y0, y1 in zip(series, izq, der):
+        ax.text(x0 - 0.08, y0, f"{v0:.0f}%", ha="right", va="center",
+                fontsize=16, fontweight="bold", color=TEXTO)
+        ax.text(x1 + 0.08, y1, f"{v1:.0f}%  {nombre}", ha="left", va="center",
+                fontsize=16, fontweight="bold", color=TEXTO)
+
+    ax.set_xlim(-0.05, 1.05)
+    ax.set_ylim(10, 95)
+    ax.set_xticks([x0, x1], ["1983-2023\nAlfonsín a\nA. Fernández", "2023-2026\nMilei*"],
+                  fontsize=14, color=TEXTO)
+    ax.xaxis.set_ticks_position("top")
+    ax.tick_params(axis="x", length=0, pad=12)
+    ax.set_yticks([])
+    for lado in ax.spines.values():
+        lado.set_visible(False)
+    for x in (x0, x1):
+        ax.axvline(x, color=GRILLA, lw=1.2, zorder=1)
+
+    fig.text(0.05, 0.955, "Argentina pasó de votar con la mayoría\nde la ONU a votar con EE.UU.",
+             fontsize=24, fontweight="bold", color=TEXTO, ha="left", va="top", linespacing=1.15)
+    fig.text(0.05, 0.858, "% de votaciones de la Asamblea General en que Argentina votó\n"
+                          "igual que la mayoría de la Asamblea o que cada país",
+             fontsize=14, color=TEXTO_SECUNDARIO, ha="left", va="top", linespacing=1.3)
+    fig.text(0.05, 0.035,
+             "Mayoría de la Asamblea: la opción más votada en cada resolución (sí, no o abstención).\n"
+             "Se excluyen las votaciones en que Argentina o el otro país no votaron.\n"
+             "* Milei: desde el 10/12/2023 hasta el 17/09/2026 (gobierno en curso).\n"
+             "Fuente: UN Dag Hammarskjöld Library, UN General Assembly Voting Data\n"
+             "(v6, oct. 2026). Elaboración propia.",
+             fontsize=10.5, color=TEXTO_SECUNDARIO, ha="left", va="bottom", linespacing=1.4)
+
+    CARPETA_GRAFICOS.mkdir(parents=True, exist_ok=True)
+    ruta = CARPETA_GRAFICOS / "4_pendientes_mayoria_linkedin.png"
+    # Sin bbox_inches="tight", para que la imagen mida exactamente 1080 x 1350 px.
+    fig.savefig(ruta, dpi=135, facecolor="white")
+    plt.close(fig)
+    return ruta
+
+
 def generar_graficos(tablas):
-    """Genera los tres gráficos y devuelve sus rutas."""
+    """Genera los cuatro gráficos y devuelve sus rutas."""
     return [
         grafico_linea_anual(tablas["anual"]),
         grafico_barras_gobierno(tablas["gobierno"]),
         grafico_calor_temas(tablas["tema_gobierno"]),
+        grafico_pendientes_etapa(tablas["etapa"], tablas["mayoria_etapa"]),
     ]

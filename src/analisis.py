@@ -44,9 +44,15 @@ VOTOS_ARGENTINA_ESPERADOS = 3893
 
 # Voto con la mayoría: se calcula para Argentina y para los tres socios.
 PAISES_MAYORIA = ["Argentina"] + SOCIOS
-# Etapas para el resumen del voto con la mayoría: antes y durante el gobierno de Milei.
+# Dos etapas para comparar: antes y durante el gobierno de Milei.
 INICIO_MILEI = pd.Timestamp(dict(GOBIERNOS)["Milei"])
 ETAPAS = ["1983-2023 (Alfonsín a A. Fernández)", "2023-2026 (Milei)"]
+
+
+def asignar_etapa(fechas):
+    """Etapa de cada votación según su fecha: antes o desde la asunción de Milei."""
+    return pd.Categorical((fechas >= INICIO_MILEI).map({False: ETAPAS[0], True: ETAPAS[1]}),
+                          categories=ETAPAS, ordered=True)
 
 
 CONTEXTO = ["undl_id", "fecha", "anio", "gobierno", "importantvote"]
@@ -126,6 +132,7 @@ def calcular_tablas(base, temas_largo):
         "tema_anual": resumir(largo_temas, ["tema", "anio"]),
         "tema_gobierno": resumir(largo_temas, ["tema", "gobierno"]),
         "tema_periodo": resumir(largo_temas, ["tema"]),
+        "etapa": resumir(largo.assign(etapa=asignar_etapa(largo["fecha"])), ["etapa"]),
         "clave_periodo": resumir(clave.assign(periodo=PERIODO_CLAVE), ["periodo"]),
         "total_periodo": resumir(largo.assign(periodo=PERIODO), ["periodo"]),
     }
@@ -154,9 +161,7 @@ def mayoria_formato_largo(base):
         par["minoria_igual_eeuu"] = (~con_mayoria & (voto[votó] == base.loc[votó, "EE.UU."])).astype(int)
         filas.append(par)
     largo = pd.concat(filas, ignore_index=True)
-    largo["etapa"] = pd.Categorical(
-        (largo["fecha"] >= INICIO_MILEI).map({False: ETAPAS[0], True: ETAPAS[1]}),
-        categories=ETAPAS, ordered=True)
+    largo["etapa"] = asignar_etapa(largo["fecha"])
     return largo
 
 
@@ -205,6 +210,8 @@ HOJAS_EXCEL = {
     "Acuerdo tema x año": ("tema_anual", "acuerdo_pct"),
     "Coincidencia tema x gobierno": ("tema_gobierno", "coincidencia_pct"),
     "Acuerdo tema x gobierno": ("tema_gobierno", "acuerdo_pct"),
+    "Coincidencia por etapa": ("etapa", "coincidencia_pct"),
+    "Acuerdo por etapa": ("etapa", "acuerdo_pct"),
     "Con la mayoría por gobierno": ("mayoria_gobierno", "con_mayoria_pct"),
     "Con la mayoría por año": ("mayoria_anual", "con_mayoria_pct"),
     "Con la mayoría por etapa": ("mayoria_etapa", "con_mayoria_pct"),

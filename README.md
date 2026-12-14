@@ -36,7 +36,7 @@ Los dos indicadores de pares se calculan para cuatro recortes:
 - **por año y por gobierno**, con todas las votaciones;
 - **solo con votos clave**, entre 1983 y 2019;
 - **por tema** (seis temas);
-- **para el período completo**.
+- **para el período completo** y **por etapa** (1983-2023 y Milei).
 
 **Voto con la mayoría de la Asamblea.** Un tercer indicador, que no compara pares de países: el % de votaciones en que un país votó igual que la mayoría de la Asamblea, es decir, la opción (sí, no o abstención) que sumó más votos en esa resolución según los totales de la base. Se calcula para Argentina y los tres socios, por año, por gobierno y por etapa (1983-2023 y Milei), excluyendo las votaciones en que el país no votó. Como el G77 reúne a más de 130 de los 193 miembros, la mayoría de la Asamblea sirve como aproximación a la posición del Sur Global. Las tablas también cuentan los votos en contra (`en_contra_n`) y las veces que el país quedó en minoría votando igual que EE.UU. (`minoria_igual_eeuu_n`; para EE.UU. es simplemente su cantidad de votos en minoría).
 
@@ -107,6 +107,10 @@ La coincidencia es casi total en Medio Oriente y armas nucleares, y más baja en
 
 7. **Hasta 2023 Argentina votó casi siempre con la mayoría de la Asamblea; con Milei, menos de la mitad de las veces.** Entre 1983 y 2023, Argentina votó con la mayoría en el **85,9%** de las 3.589 votaciones en que participó, con un mínimo de 74,4% bajo Menem. Bajo Milei, en el **41,1%** de 304. En esos cuarenta años votó en contra de 20 resoluciones que la Asamblea aprobó (14 de ellas con Menem, ninguna con Macri ni con A. Fernández); bajo Milei, de **131**. De las 179 veces que quedó en minoría bajo Milei, en 136 votó igual que EE.UU. En el mismo período, Brasil votó con la mayoría en el 93,2% de los casos, China en el 82,2% y EE.UU. en el 16,1%. *(tablas `mayoria_gobierno` y `mayoria_etapa`)*
 
+   El gráfico 4 resume el cambio comparando 1983-2023 con el gobierno de Milei. La coincidencia con Brasil baja de 84,4% a 36,6%, la de China de 76,8% a 31,1% y la de EE.UU. sube de 20,2% a 62,7% *(tabla `etapa`)*. Está en formato vertical (1080 x 1350 px) para publicarlo en redes.
+
+   <img src="outputs/graficos/4_pendientes_mayoria_linkedin.png" alt="Pendientes 1983-2023 vs. Milei" width="480">
+
 **Respuesta tentativa.** Entre 1983 y 2023, el voto argentino en la ONU muestra un núcleo estable que se parece a una política de Estado: cercanía con Brasil y con el bloque mayoritario del Sur Global, y distancia con EE.UU. en Medio Oriente y descolonización. Sobre ese núcleo, cada gobierno introdujo virajes de grado, que se ven sobre todo en los votos clave (Menem, Macri). El gobierno de Milei rompe ese patrón: es el primero en que Argentina vota más cerca de EE.UU. que de Brasil y China, deja de votar con la mayoría de la Asamblea en más de la mitad de los casos, y el cambio alcanza a casi todos los temas. La excepción es colonialismo, donde se mantiene la posición histórica.
 
 ## Limitaciones
@@ -159,14 +163,14 @@ El script descarga la base completa (unos 370 MB) en `ONU/undl/`, que no se sube
 │   ├── analisis.py           indicadores, verificaciones y exportación de tablas
 │   └── graficos.py           gráficos PNG
 ├── outputs/
-│   ├── tablas/               13 CSV + indicadores_alineamiento_argentina.xlsx
-│   └── graficos/             3 PNG (16:9, alta resolución)
+│   ├── tablas/               14 CSV + indicadores_alineamiento_argentina.xlsx
+│   └── graficos/             3 PNG 16:9 + 1 PNG vertical 4:5 para redes
 ├── main.py
 └── requirements.txt
 ```
 
 **Tablas** (`outputs/tablas/`). Los CSV de indicadores están en formato largo: una fila por período (o tema) y país, con las columnas `n_votaciones`, `coincidencia_pct` y `acuerdo_pct`. Son:
-- `anual`, `gobierno` y `total_periodo`: todas las votaciones;
+- `anual`, `gobierno`, `total_periodo` y `etapa` (1983-2023 y Milei): todas las votaciones;
 - `clave_anual`, `clave_gobierno` y `clave_periodo`: solo votos clave (1983-2019);
 - `tema_anual`, `tema_gobierno` y `tema_periodo`: por tema.
 

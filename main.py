@@ -55,7 +55,7 @@ def main():
         print(f"   - {fila['tema']}: {fila['f1']:.2f}")
 
     print("5. Generando gráficos...")
-    for ruta in generar_graficos(tablas):
+    for ruta in generar_graficos({**tablas, **mayoria}):
         print(f"   {ruta.name}")
 
     print("Listo.")

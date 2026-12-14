@@ -1,0 +1,649 @@
+﻿tema,anio,pais,n_votaciones,coincidencia_pct,acuerdo_pct
+Armas nucleares,1984,EE.UU.,25,8.0,24.0
+Armas nucleares,1984,Brasil,25,76.0,88.0
+Armas nucleares,1984,China,24,58.3,79.2
+Armas nucleares,1985,EE.UU.,25,4.0,24.0
+Armas nucleares,1985,Brasil,25,76.0,88.0
+Armas nucleares,1985,China,23,52.2,76.1
+Armas nucleares,1986,EE.UU.,24,8.3,25.0
+Armas nucleares,1986,Brasil,24,70.8,85.4
+Armas nucleares,1986,China,23,56.5,78.3
+Armas nucleares,1987,EE.UU.,19,0.0,21.1
+Armas nucleares,1987,Brasil,20,75.0,87.5
+Armas nucleares,1987,China,19,63.2,81.6
+Armas nucleares,1988,EE.UU.,21,0.0,21.4
+Armas nucleares,1988,Brasil,21,95.2,97.6
+Armas nucleares,1988,China,17,76.5,88.2
+Armas nucleares,1989,EE.UU.,20,10.0,27.5
+Armas nucleares,1989,Brasil,20,90.0,95.0
+Armas nucleares,1989,China,19,73.7,86.8
+Armas nucleares,1990,EE.UU.,17,0.0,23.5
+Armas nucleares,1990,Brasil,17,94.1,97.1
+Armas nucleares,1990,China,16,62.5,81.2
+Armas nucleares,1991,EE.UU.,11,18.2,54.5
+Armas nucleares,1991,Brasil,11,36.4,68.2
+Armas nucleares,1991,China,10,30.0,65.0
+Armas nucleares,1992,EE.UU.,10,20.0,45.0
+Armas nucleares,1992,Brasil,10,60.0,80.0
+Armas nucleares,1992,China,9,44.4,72.2
+Armas nucleares,1993,EE.UU.,5,20.0,60.0
+Armas nucleares,1993,Brasil,5,40.0,70.0
+Armas nucleares,1993,China,4,50.0,75.0
+Armas nucleares,1994,EE.UU.,10,40.0,70.0
+Armas nucleares,1994,Brasil,10,30.0,60.0
+Armas nucleares,1994,China,8,50.0,68.8
+Armas nucleares,1995,EE.UU.,11,63.6,81.8
+Armas nucleares,1995,Brasil,10,40.0,60.0
+Armas nucleares,1995,China,10,30.0,50.0
+Armas nucleares,1996,EE.UU.,12,50.0,66.7
+Armas nucleares,1996,Brasil,11,36.4,68.2
+Armas nucleares,1996,China,12,50.0,75.0
+Armas nucleares,1997,EE.UU.,13,53.8,61.5
+Armas nucleares,1997,Brasil,13,76.9,88.5
+Armas nucleares,1997,China,13,76.9,88.5
+Armas nucleares,1998,EE.UU.,18,38.9,58.3
+Armas nucleares,1998,Brasil,19,63.2,81.6
+Armas nucleares,1998,China,17,82.4,91.2
+Armas nucleares,1999,EE.UU.,13,30.8,50.0
+Armas nucleares,1999,Brasil,14,71.4,85.7
+Armas nucleares,1999,China,14,78.6,89.3
+Armas nucleares,2000,EE.UU.,14,50.0,64.3
+Armas nucleares,2000,Brasil,14,78.6,89.3
+Armas nucleares,2000,China,13,76.9,88.5
+Armas nucleares,2001,EE.UU.,14,21.4,39.3
+Armas nucleares,2001,Brasil,14,71.4,85.7
+Armas nucleares,2001,China,14,78.6,89.3
+Armas nucleares,2002,EE.UU.,20,5.0,27.5
+Armas nucleares,2002,Brasil,20,65.0,82.5
+Armas nucleares,2002,China,18,72.2,86.1
+Armas nucleares,2003,EE.UU.,15,6.7,23.3
+Armas nucleares,2003,Brasil,15,73.3,86.7
+Armas nucleares,2003,China,14,71.4,85.7
+Armas nucleares,2004,EE.UU.,16,6.2,15.6
+Armas nucleares,2004,Brasil,16,75.0,87.5
+Armas nucleares,2004,China,16,75.0,87.5
+Armas nucleares,2005,EE.UU.,16,6.2,31.2
+Armas nucleares,2005,Brasil,16,68.8,84.4
+Armas nucleares,2005,China,15,73.3,86.7
+Armas nucleares,2006,EE.UU.,16,6.2,18.8
+Armas nucleares,2006,Brasil,16,87.5,93.8
+Armas nucleares,2006,China,16,87.5,93.8
+Armas nucleares,2007,EE.UU.,15,0.0,10.0
+Armas nucleares,2007,Brasil,15,86.7,93.3
+Armas nucleares,2007,China,15,80.0,90.0
+Armas nucleares,2008,EE.UU.,16,0.0,12.5
+Armas nucleares,2008,Brasil,16,81.2,90.6
+Armas nucleares,2008,China,16,81.2,90.6
+Armas nucleares,2009,EE.UU.,19,26.3,36.8
+Armas nucleares,2009,Brasil,19,89.5,94.7
+Armas nucleares,2009,China,18,83.3,91.7
+Armas nucleares,2010,EE.UU.,20,45.0,50.0
+Armas nucleares,2010,Brasil,21,85.7,92.9
+Armas nucleares,2010,China,21,90.5,95.2
+Armas nucleares,2011,EE.UU.,19,47.4,55.3
+Armas nucleares,2011,Brasil,19,84.2,92.1
+Armas nucleares,2011,China,17,64.7,82.4
+Armas nucleares,2012,EE.UU.,21,38.1,42.9
+Armas nucleares,2012,Brasil,21,85.7,92.9
+Armas nucleares,2012,China,20,75.0,87.5
+Armas nucleares,2013,EE.UU.,12,25.0,29.2
+Armas nucleares,2013,Brasil,12,75.0,87.5
+Armas nucleares,2013,China,12,58.3,79.2
+Armas nucleares,2014,EE.UU.,14,21.4,28.6
+Armas nucleares,2014,Brasil,14,78.6,89.3
+Armas nucleares,2014,China,14,71.4,85.7
+Armas nucleares,2015,EE.UU.,19,21.1,26.3
+Armas nucleares,2015,Brasil,19,89.5,94.7
+Armas nucleares,2015,China,19,52.6,71.1
+Armas nucleares,2016,EE.UU.,24,37.5,41.7
+Armas nucleares,2016,Brasil,24,91.7,95.8
+Armas nucleares,2016,China,24,62.5,79.2
+Armas nucleares,2017,EE.UU.,26,19.2,26.9
+Armas nucleares,2017,Brasil,26,80.8,90.4
+Armas nucleares,2017,China,24,45.8,56.2
+Armas nucleares,2018,EE.UU.,16,12.5,28.1
+Armas nucleares,2018,Brasil,16,68.8,84.4
+Armas nucleares,2018,China,16,62.5,75.0
+Armas nucleares,2019,EE.UU.,17,11.8,23.5
+Armas nucleares,2019,Brasil,17,70.6,85.3
+Armas nucleares,2019,China,17,52.9,70.6
+Colonialismo,1984,EE.UU.,23,0.0,13.0
+Colonialismo,1984,Brasil,23,100.0,100.0
+Colonialismo,1984,China,23,91.3,95.7
+Colonialismo,1985,EE.UU.,13,0.0,15.4
+Colonialismo,1985,Brasil,13,92.3,96.2
+Colonialismo,1985,China,13,100.0,100.0
+Colonialismo,1986,EE.UU.,16,6.2,18.8
+Colonialismo,1986,Brasil,16,93.8,96.9
+Colonialismo,1986,China,16,87.5,93.8
+Colonialismo,1987,EE.UU.,12,0.0,8.3
+Colonialismo,1987,Brasil,12,100.0,100.0
+Colonialismo,1987,China,12,100.0,100.0
+Colonialismo,1988,EE.UU.,14,0.0,7.1
+Colonialismo,1988,Brasil,14,100.0,100.0
+Colonialismo,1988,China,14,100.0,100.0
+Colonialismo,1989,EE.UU.,13,0.0,7.7
+Colonialismo,1989,Brasil,13,100.0,100.0
+Colonialismo,1989,China,13,100.0,100.0
+Colonialismo,1990,EE.UU.,15,0.0,6.7
+Colonialismo,1990,Brasil,14,100.0,100.0
+Colonialismo,1990,China,15,100.0,100.0
+Colonialismo,1991,EE.UU.,15,20.0,43.3
+Colonialismo,1991,Brasil,15,60.0,76.7
+Colonialismo,1991,China,13,53.8,73.1
+Colonialismo,1992,EE.UU.,14,7.1,35.7
+Colonialismo,1992,Brasil,14,57.1,75.0
+Colonialismo,1992,China,14,50.0,71.4
+Colonialismo,1993,EE.UU.,11,9.1,36.4
+Colonialismo,1993,Brasil,11,45.5,68.2
+Colonialismo,1993,China,11,45.5,68.2
+Colonialismo,1994,EE.UU.,13,15.4,46.2
+Colonialismo,1994,Brasil,13,46.2,73.1
+Colonialismo,1994,China,13,38.5,69.2
+Colonialismo,1995,EE.UU.,14,14.3,46.4
+Colonialismo,1995,Brasil,14,35.7,67.9
+Colonialismo,1995,China,14,35.7,67.9
+Colonialismo,1996,EE.UU.,12,8.3,33.3
+Colonialismo,1996,Brasil,12,66.7,83.3
+Colonialismo,1996,China,12,66.7,83.3
+Colonialismo,1997,EE.UU.,12,8.3,25.0
+Colonialismo,1997,Brasil,12,83.3,91.7
+Colonialismo,1997,China,12,91.7,95.8
+Colonialismo,1998,EE.UU.,13,0.0,15.4
+Colonialismo,1998,Brasil,13,84.6,92.3
+Colonialismo,1998,China,13,92.3,96.2
+Colonialismo,1999,EE.UU.,13,15.4,26.9
+Colonialismo,1999,Brasil,13,76.9,88.5
+Colonialismo,1999,China,13,76.9,88.5
+Colonialismo,2000,EE.UU.,13,7.7,19.2
+Colonialismo,2000,Brasil,13,92.3,96.2
+Colonialismo,2000,China,13,84.6,92.3
+Colonialismo,2001,EE.UU.,12,8.3,20.8
+Colonialismo,2001,Brasil,12,91.7,95.8
+Colonialismo,2001,China,12,83.3,91.7
+Colonialismo,2002,EE.UU.,11,9.1,22.7
+Colonialismo,2002,Brasil,11,90.9,95.5
+Colonialismo,2002,China,11,81.8,90.9
+Colonialismo,2003,EE.UU.,10,0.0,20.0
+Colonialismo,2003,Brasil,10,90.0,95.0
+Colonialismo,2003,China,10,90.0,95.0
+Colonialismo,2004,EE.UU.,9,0.0,16.7
+Colonialismo,2004,Brasil,9,88.9,94.4
+Colonialismo,2004,China,9,88.9,94.4
+Colonialismo,2005,EE.UU.,9,0.0,11.1
+Colonialismo,2005,Brasil,10,90.0,95.0
+Colonialismo,2005,China,10,80.0,90.0
+Colonialismo,2006,EE.UU.,17,5.9,26.5
+Colonialismo,2006,Brasil,17,82.4,88.2
+Colonialismo,2006,China,15,86.7,90.0
+Colonialismo,2007,EE.UU.,11,9.1,31.8
+Colonialismo,2007,Brasil,11,81.8,90.9
+Colonialismo,2007,China,11,81.8,90.9
+Colonialismo,2008,EE.UU.,15,6.7,20.0
+Colonialismo,2008,Brasil,15,86.7,93.3
+Colonialismo,2008,China,15,80.0,90.0
+Colonialismo,2009,EE.UU.,14,14.3,25.0
+Colonialismo,2009,Brasil,14,85.7,92.9
+Colonialismo,2009,China,14,78.6,89.3
+Colonialismo,2010,EE.UU.,13,7.7,15.4
+Colonialismo,2010,Brasil,13,84.6,92.3
+Colonialismo,2010,China,13,84.6,92.3
+Colonialismo,2011,EE.UU.,12,8.3,20.8
+Colonialismo,2011,Brasil,12,83.3,91.7
+Colonialismo,2011,China,12,83.3,91.7
+Colonialismo,2012,EE.UU.,13,7.7,19.2
+Colonialismo,2012,Brasil,13,84.6,92.3
+Colonialismo,2012,China,13,84.6,92.3
+Colonialismo,2013,EE.UU.,13,7.7,19.2
+Colonialismo,2013,Brasil,13,84.6,92.3
+Colonialismo,2013,China,13,84.6,92.3
+Colonialismo,2014,EE.UU.,9,11.1,22.2
+Colonialismo,2014,Brasil,9,77.8,88.9
+Colonialismo,2014,China,9,77.8,88.9
+Colonialismo,2015,EE.UU.,10,20.0,35.0
+Colonialismo,2015,Brasil,10,80.0,90.0
+Colonialismo,2015,China,9,66.7,77.8
+Colonialismo,2016,EE.UU.,11,27.3,36.4
+Colonialismo,2016,Brasil,11,81.8,90.9
+Colonialismo,2016,China,11,72.7,81.8
+Colonialismo,2017,EE.UU.,16,12.5,21.9
+Colonialismo,2017,Brasil,16,87.5,93.8
+Colonialismo,2017,China,15,80.0,86.7
+Colonialismo,2018,EE.UU.,3,0.0,16.7
+Colonialismo,2018,Brasil,3,66.7,83.3
+Colonialismo,2018,China,3,66.7,66.7
+Colonialismo,2019,EE.UU.,16,25.0,31.2
+Colonialismo,2019,Brasil,16,75.0,87.5
+Colonialismo,2019,China,16,62.5,75.0
+Conflicto palestino,1984,EE.UU.,33,12.1,19.7
+Conflicto palestino,1984,Brasil,33,100.0,100.0
+Conflicto palestino,1984,China,33,97.0,98.5
+Conflicto palestino,1985,EE.UU.,31,16.1,25.8
+Conflicto palestino,1985,Brasil,31,93.5,96.8
+Conflicto palestino,1985,China,31,96.8,98.4
+Conflicto palestino,1986,EE.UU.,29,13.8,25.9
+Conflicto palestino,1986,Brasil,29,96.6,98.3
+Conflicto palestino,1986,China,29,93.1,96.6
+Conflicto palestino,1987,EE.UU.,29,10.3,20.7
+Conflicto palestino,1987,Brasil,30,100.0,100.0
+Conflicto palestino,1987,China,30,96.7,98.3
+Conflicto palestino,1988,EE.UU.,29,10.3,20.7
+Conflicto palestino,1988,Brasil,29,100.0,100.0
+Conflicto palestino,1988,China,29,96.6,98.3
+Conflicto palestino,1989,EE.UU.,30,6.7,16.7
+Conflicto palestino,1989,Brasil,30,100.0,100.0
+Conflicto palestino,1989,China,30,96.7,98.3
+Conflicto palestino,1990,EE.UU.,27,7.4,18.5
+Conflicto palestino,1990,Brasil,26,100.0,100.0
+Conflicto palestino,1990,China,27,96.3,98.1
+Conflicto palestino,1991,EE.UU.,28,7.1,35.7
+Conflicto palestino,1991,Brasil,28,64.3,82.1
+Conflicto palestino,1991,China,28,60.7,80.4
+Conflicto palestino,1992,EE.UU.,25,8.0,36.0
+Conflicto palestino,1992,Brasil,25,72.0,86.0
+Conflicto palestino,1992,China,25,64.0,82.0
+Conflicto palestino,1993,EE.UU.,21,14.3,40.5
+Conflicto palestino,1993,Brasil,21,66.7,83.3
+Conflicto palestino,1993,China,21,57.1,78.6
+Conflicto palestino,1994,EE.UU.,19,10.5,34.2
+Conflicto palestino,1994,Brasil,19,57.9,78.9
+Conflicto palestino,1994,China,19,57.9,78.9
+Conflicto palestino,1995,EE.UU.,19,10.5,36.8
+Conflicto palestino,1995,Brasil,19,63.2,81.6
+Conflicto palestino,1995,China,19,52.6,76.3
+Conflicto palestino,1996,EE.UU.,21,4.8,28.6
+Conflicto palestino,1996,Brasil,21,71.4,85.7
+Conflicto palestino,1996,China,21,66.7,83.3
+Conflicto palestino,1997,EE.UU.,22,4.5,18.2
+Conflicto palestino,1997,Brasil,22,81.8,90.9
+Conflicto palestino,1997,China,22,86.4,93.2
+Conflicto palestino,1998,EE.UU.,23,4.3,17.4
+Conflicto palestino,1998,Brasil,23,82.6,91.3
+Conflicto palestino,1998,China,22,86.4,93.2
+Conflicto palestino,1999,EE.UU.,21,4.8,19.0
+Conflicto palestino,1999,Brasil,21,81.0,90.5
+Conflicto palestino,1999,China,21,85.7,92.9
+Conflicto palestino,2000,EE.UU.,23,4.3,17.4
+Conflicto palestino,2000,Brasil,23,82.6,91.3
+Conflicto palestino,2000,China,23,87.0,93.5
+Conflicto palestino,2001,EE.UU.,25,4.0,16.0
+Conflicto palestino,2001,Brasil,25,84.0,92.0
+Conflicto palestino,2001,China,25,88.0,94.0
+Conflicto palestino,2002,EE.UU.,21,4.8,16.7
+Conflicto palestino,2002,Brasil,21,81.0,90.5
+Conflicto palestino,2002,China,21,85.7,92.9
+Conflicto palestino,2003,EE.UU.,19,10.5,21.1
+Conflicto palestino,2003,Brasil,19,84.2,92.1
+Conflicto palestino,2003,China,19,78.9,89.5
+Conflicto palestino,2004,EE.UU.,19,0.0,5.3
+Conflicto palestino,2004,Brasil,19,94.7,97.4
+Conflicto palestino,2004,China,19,94.7,97.4
+Conflicto palestino,2005,EE.UU.,15,0.0,6.7
+Conflicto palestino,2005,Brasil,15,93.3,96.7
+Conflicto palestino,2005,China,15,93.3,96.7
+Conflicto palestino,2006,EE.UU.,20,5.0,12.5
+Conflicto palestino,2006,Brasil,20,95.0,95.0
+Conflicto palestino,2006,China,20,95.0,95.0
+Conflicto palestino,2007,EE.UU.,19,0.0,7.9
+Conflicto palestino,2007,Brasil,19,94.7,97.4
+Conflicto palestino,2007,China,19,94.7,97.4
+Conflicto palestino,2008,EE.UU.,17,0.0,8.8
+Conflicto palestino,2008,Brasil,17,94.1,97.1
+Conflicto palestino,2008,China,17,94.1,97.1
+Conflicto palestino,2009,EE.UU.,16,0.0,9.4
+Conflicto palestino,2009,Brasil,17,94.1,97.1
+Conflicto palestino,2009,China,17,94.1,97.1
+Conflicto palestino,2010,EE.UU.,16,0.0,9.4
+Conflicto palestino,2010,Brasil,14,92.9,96.4
+Conflicto palestino,2010,China,16,93.8,96.9
+Conflicto palestino,2011,EE.UU.,16,0.0,9.4
+Conflicto palestino,2011,Brasil,17,94.1,97.1
+Conflicto palestino,2011,China,17,94.1,97.1
+Conflicto palestino,2012,EE.UU.,17,0.0,8.8
+Conflicto palestino,2012,Brasil,17,94.1,97.1
+Conflicto palestino,2012,China,17,94.1,97.1
+Conflicto palestino,2013,EE.UU.,16,0.0,9.4
+Conflicto palestino,2013,Brasil,16,93.8,96.9
+Conflicto palestino,2013,China,16,93.8,96.9
+Conflicto palestino,2014,EE.UU.,15,0.0,6.7
+Conflicto palestino,2014,Brasil,15,93.3,96.7
+Conflicto palestino,2014,China,14,92.9,96.4
+Conflicto palestino,2015,EE.UU.,15,0.0,6.7
+Conflicto palestino,2015,Brasil,15,93.3,96.7
+Conflicto palestino,2015,China,15,93.3,96.7
+Conflicto palestino,2016,EE.UU.,13,0.0,7.7
+Conflicto palestino,2016,Brasil,13,92.3,96.2
+Conflicto palestino,2016,China,13,92.3,96.2
+Conflicto palestino,2017,EE.UU.,20,5.0,17.5
+Conflicto palestino,2017,Brasil,20,90.0,95.0
+Conflicto palestino,2017,China,20,80.0,87.5
+Conflicto palestino,2018,EE.UU.,16,0.0,6.2
+Conflicto palestino,2018,Brasil,16,100.0,100.0
+Conflicto palestino,2018,China,16,87.5,93.8
+Conflicto palestino,2019,EE.UU.,14,0.0,7.1
+Conflicto palestino,2019,Brasil,14,35.7,60.7
+Conflicto palestino,2019,China,14,85.7,92.9
+Control de armas y desarme,1984,EE.UU.,34,8.8,25.0
+Control de armas y desarme,1984,Brasil,34,73.5,86.8
+Control de armas y desarme,1984,China,32,59.4,79.7
+Control de armas y desarme,1985,EE.UU.,41,19.5,37.8
+Control de armas y desarme,1985,Brasil,40,82.5,91.2
+Control de armas y desarme,1985,China,39,66.7,83.3
+Control de armas y desarme,1986,EE.UU.,36,16.7,33.3
+Control de armas y desarme,1986,Brasil,36,77.8,88.9
+Control de armas y desarme,1986,China,35,65.7,82.9
+Control de armas y desarme,1987,EE.UU.,27,7.4,24.1
+Control de armas y desarme,1987,Brasil,28,82.1,91.1
+Control de armas y desarme,1987,China,26,80.8,90.4
+Control de armas y desarme,1988,EE.UU.,30,10.0,28.3
+Control de armas y desarme,1988,Brasil,30,90.0,95.0
+Control de armas y desarme,1988,China,25,84.0,92.0
+Control de armas y desarme,1989,EE.UU.,29,17.2,32.8
+Control de armas y desarme,1989,Brasil,29,89.7,94.8
+Control de armas y desarme,1989,China,27,85.2,92.6
+Control de armas y desarme,1990,EE.UU.,16,6.2,28.1
+Control de armas y desarme,1990,Brasil,16,87.5,93.8
+Control de armas y desarme,1990,China,16,75.0,87.5
+Control de armas y desarme,1991,EE.UU.,14,28.6,57.1
+Control de armas y desarme,1991,Brasil,14,50.0,75.0
+Control de armas y desarme,1991,China,13,38.5,69.2
+Control de armas y desarme,1992,EE.UU.,12,16.7,45.8
+Control de armas y desarme,1992,Brasil,12,91.7,95.8
+Control de armas y desarme,1992,China,11,72.7,86.4
+Control de armas y desarme,1993,EE.UU.,11,18.2,59.1
+Control de armas y desarme,1993,Brasil,11,63.6,81.8
+Control de armas y desarme,1993,China,10,70.0,85.0
+Control de armas y desarme,1994,EE.UU.,15,40.0,70.0
+Control de armas y desarme,1994,Brasil,15,60.0,76.7
+Control de armas y desarme,1994,China,14,71.4,82.1
+Control de armas y desarme,1995,EE.UU.,19,52.6,73.7
+Control de armas y desarme,1995,Brasil,18,61.1,75.0
+Control de armas y desarme,1995,China,18,50.0,66.7
+Control de armas y desarme,1996,EE.UU.,21,42.9,64.3
+Control de armas y desarme,1996,Brasil,20,60.0,80.0
+Control de armas y desarme,1996,China,21,57.1,78.6
+Control de armas y desarme,1997,EE.UU.,22,50.0,68.2
+Control de armas y desarme,1997,Brasil,22,68.2,84.1
+Control de armas y desarme,1997,China,21,66.7,83.3
+Control de armas y desarme,1998,EE.UU.,24,41.7,64.6
+Control de armas y desarme,1998,Brasil,24,79.2,89.6
+Control de armas y desarme,1998,China,22,72.7,86.4
+Control de armas y desarme,1999,EE.UU.,19,36.8,60.5
+Control de armas y desarme,1999,Brasil,19,78.9,89.5
+Control de armas y desarme,1999,China,18,61.1,80.6
+Control de armas y desarme,2000,EE.UU.,16,43.8,65.6
+Control de armas y desarme,2000,Brasil,16,81.2,90.6
+Control de armas y desarme,2000,China,15,53.3,76.7
+Control de armas y desarme,2001,EE.UU.,17,35.3,55.9
+Control de armas y desarme,2001,Brasil,17,70.6,85.3
+Control de armas y desarme,2001,China,17,58.8,79.4
+Control de armas y desarme,2002,EE.UU.,23,17.4,43.5
+Control de armas y desarme,2002,Brasil,23,60.9,80.4
+Control de armas y desarme,2002,China,21,52.4,76.2
+Control de armas y desarme,2003,EE.UU.,16,12.5,37.5
+Control de armas y desarme,2003,Brasil,16,68.8,84.4
+Control de armas y desarme,2003,China,15,53.3,76.7
+Control de armas y desarme,2004,EE.UU.,20,15.0,32.5
+Control de armas y desarme,2004,Brasil,20,65.0,82.5
+Control de armas y desarme,2004,China,20,60.0,80.0
+Control de armas y desarme,2005,EE.UU.,23,17.4,34.8
+Control de armas y desarme,2005,Brasil,23,78.3,89.1
+Control de armas y desarme,2005,China,21,71.4,85.7
+Control de armas y desarme,2006,EE.UU.,27,11.1,20.4
+Control de armas y desarme,2006,Brasil,27,96.3,98.1
+Control de armas y desarme,2006,China,27,81.5,90.7
+Control de armas y desarme,2007,EE.UU.,20,5.0,15.0
+Control de armas y desarme,2007,Brasil,20,95.0,97.5
+Control de armas y desarme,2007,China,19,84.2,92.1
+Control de armas y desarme,2008,EE.UU.,25,24.0,34.0
+Control de armas y desarme,2008,Brasil,25,92.0,96.0
+Control de armas y desarme,2008,China,24,79.2,89.6
+Control de armas y desarme,2009,EE.UU.,20,35.0,45.0
+Control de armas y desarme,2009,Brasil,20,90.0,95.0
+Control de armas y desarme,2009,China,19,78.9,89.5
+Control de armas y desarme,2010,EE.UU.,22,45.5,56.8
+Control de armas y desarme,2010,Brasil,23,87.0,93.5
+Control de armas y desarme,2010,China,23,87.0,93.5
+Control de armas y desarme,2011,EE.UU.,24,45.8,54.2
+Control de armas y desarme,2011,Brasil,24,87.5,93.8
+Control de armas y desarme,2011,China,22,77.3,88.6
+Control de armas y desarme,2012,EE.UU.,23,43.5,52.2
+Control de armas y desarme,2012,Brasil,23,87.0,93.5
+Control de armas y desarme,2012,China,22,72.7,86.4
+Control de armas y desarme,2013,EE.UU.,18,33.3,41.7
+Control de armas y desarme,2013,Brasil,18,83.3,91.7
+Control de armas y desarme,2013,China,18,72.2,86.1
+Control de armas y desarme,2014,EE.UU.,22,40.9,45.5
+Control de armas y desarme,2014,Brasil,22,86.4,93.2
+Control de armas y desarme,2014,China,22,77.3,88.6
+Control de armas y desarme,2015,EE.UU.,21,28.6,35.7
+Control de armas y desarme,2015,Brasil,21,95.2,97.6
+Control de armas y desarme,2015,China,21,61.9,76.2
+Control de armas y desarme,2016,EE.UU.,35,54.3,60.0
+Control de armas y desarme,2016,Brasil,35,94.3,97.1
+Control de armas y desarme,2016,China,35,65.7,80.0
+Control de armas y desarme,2017,EE.UU.,29,31.0,41.4
+Control de armas y desarme,2017,Brasil,29,86.2,93.1
+Control de armas y desarme,2017,China,27,66.7,75.9
+Control de armas y desarme,2018,EE.UU.,17,29.4,38.2
+Control de armas y desarme,2018,Brasil,17,76.5,88.2
+Control de armas y desarme,2018,China,17,64.7,76.5
+Control de armas y desarme,2019,EE.UU.,16,25.0,31.2
+Control de armas y desarme,2019,Brasil,16,75.0,87.5
+Control de armas y desarme,2019,China,16,62.5,75.0
+Derechos humanos,1984,EE.UU.,15,6.7,10.0
+Derechos humanos,1984,Brasil,15,80.0,86.7
+Derechos humanos,1984,China,15,73.3,86.7
+Derechos humanos,1985,EE.UU.,16,12.5,25.0
+Derechos humanos,1985,Brasil,16,87.5,93.8
+Derechos humanos,1985,China,15,80.0,90.0
+Derechos humanos,1986,EE.UU.,24,16.7,29.2
+Derechos humanos,1986,Brasil,24,95.8,97.9
+Derechos humanos,1986,China,23,87.0,93.5
+Derechos humanos,1987,EE.UU.,19,5.3,18.4
+Derechos humanos,1987,Brasil,19,94.7,97.4
+Derechos humanos,1987,China,18,94.4,97.2
+Derechos humanos,1988,EE.UU.,15,0.0,10.0
+Derechos humanos,1988,Brasil,16,87.5,93.8
+Derechos humanos,1988,China,16,93.8,96.9
+Derechos humanos,1989,EE.UU.,14,7.1,10.7
+Derechos humanos,1989,Brasil,14,100.0,100.0
+Derechos humanos,1989,China,14,92.9,92.9
+Derechos humanos,1990,EE.UU.,10,10.0,10.0
+Derechos humanos,1990,Brasil,10,100.0,100.0
+Derechos humanos,1990,China,10,100.0,100.0
+Derechos humanos,1991,EE.UU.,11,36.4,63.6
+Derechos humanos,1991,Brasil,11,36.4,63.6
+Derechos humanos,1991,China,10,20.0,55.0
+Derechos humanos,1992,EE.UU.,10,50.0,70.0
+Derechos humanos,1992,Brasil,10,30.0,60.0
+Derechos humanos,1992,China,10,10.0,40.0
+Derechos humanos,1993,EE.UU.,11,45.5,63.6
+Derechos humanos,1993,Brasil,11,45.5,68.2
+Derechos humanos,1993,China,11,18.2,40.9
+Derechos humanos,1994,EE.UU.,14,42.9,64.3
+Derechos humanos,1994,Brasil,14,50.0,75.0
+Derechos humanos,1994,China,14,14.3,46.4
+Derechos humanos,1995,EE.UU.,14,50.0,67.9
+Derechos humanos,1995,Brasil,14,57.1,78.6
+Derechos humanos,1995,China,14,14.3,42.9
+Derechos humanos,1996,EE.UU.,17,41.2,64.7
+Derechos humanos,1996,Brasil,17,47.1,73.5
+Derechos humanos,1996,China,17,11.8,44.1
+Derechos humanos,1997,EE.UU.,20,45.0,57.5
+Derechos humanos,1997,Brasil,20,65.0,82.5
+Derechos humanos,1997,China,20,30.0,55.0
+Derechos humanos,1998,EE.UU.,17,35.3,41.2
+Derechos humanos,1998,Brasil,17,88.2,94.1
+Derechos humanos,1998,China,16,50.0,71.9
+Derechos humanos,1999,EE.UU.,20,25.0,40.0
+Derechos humanos,1999,Brasil,20,70.0,85.0
+Derechos humanos,1999,China,20,45.0,67.5
+Derechos humanos,2000,EE.UU.,17,11.8,35.3
+Derechos humanos,2000,Brasil,17,76.5,88.2
+Derechos humanos,2000,China,17,47.1,70.6
+Derechos humanos,2001,EE.UU.,20,20.0,37.5
+Derechos humanos,2001,Brasil,20,75.0,85.0
+Derechos humanos,2001,China,20,45.0,67.5
+Derechos humanos,2002,EE.UU.,23,17.4,30.4
+Derechos humanos,2002,Brasil,23,82.6,91.3
+Derechos humanos,2002,China,22,54.5,72.7
+Derechos humanos,2003,EE.UU.,25,20.0,38.0
+Derechos humanos,2003,Brasil,25,68.0,82.0
+Derechos humanos,2003,China,25,52.0,72.0
+Derechos humanos,2004,EE.UU.,20,15.0,25.0
+Derechos humanos,2004,Brasil,20,75.0,87.5
+Derechos humanos,2004,China,20,65.0,80.0
+Derechos humanos,2005,EE.UU.,21,33.3,40.5
+Derechos humanos,2005,Brasil,21,66.7,83.3
+Derechos humanos,2005,China,21,57.1,69.0
+Derechos humanos,2006,EE.UU.,28,25.0,28.6
+Derechos humanos,2006,Brasil,28,75.0,85.7
+Derechos humanos,2006,China,28,75.0,75.0
+Derechos humanos,2007,EE.UU.,27,18.5,27.8
+Derechos humanos,2007,Brasil,27,81.5,90.7
+Derechos humanos,2007,China,27,66.7,74.1
+Derechos humanos,2008,EE.UU.,26,11.5,23.1
+Derechos humanos,2008,Brasil,26,76.9,88.5
+Derechos humanos,2008,China,26,65.4,75.0
+Derechos humanos,2009,EE.UU.,22,18.2,27.3
+Derechos humanos,2009,Brasil,22,77.3,88.6
+Derechos humanos,2009,China,22,72.7,79.5
+Derechos humanos,2010,EE.UU.,25,20.0,30.0
+Derechos humanos,2010,Brasil,25,80.0,90.0
+Derechos humanos,2010,China,25,60.0,68.0
+Derechos humanos,2011,EE.UU.,25,24.0,32.0
+Derechos humanos,2011,Brasil,25,80.0,90.0
+Derechos humanos,2011,China,25,72.0,78.0
+Derechos humanos,2012,EE.UU.,23,17.4,23.9
+Derechos humanos,2012,Brasil,23,91.3,95.7
+Derechos humanos,2012,China,23,73.9,80.4
+Derechos humanos,2013,EE.UU.,21,19.0,23.8
+Derechos humanos,2013,Brasil,21,85.7,92.9
+Derechos humanos,2013,China,21,81.0,83.3
+Derechos humanos,2014,EE.UU.,17,23.5,29.4
+Derechos humanos,2014,Brasil,18,88.9,94.4
+Derechos humanos,2014,China,18,72.2,75.0
+Derechos humanos,2015,EE.UU.,20,30.0,35.0
+Derechos humanos,2015,Brasil,20,90.0,95.0
+Derechos humanos,2015,China,20,75.0,77.5
+Derechos humanos,2016,EE.UU.,19,15.8,23.7
+Derechos humanos,2016,Brasil,19,89.5,94.7
+Derechos humanos,2016,China,19,68.4,76.3
+Derechos humanos,2017,EE.UU.,30,33.3,41.7
+Derechos humanos,2017,Brasil,30,93.3,96.7
+Derechos humanos,2017,China,30,73.3,81.7
+Derechos humanos,2018,EE.UU.,22,22.7,29.5
+Derechos humanos,2018,Brasil,22,86.4,93.2
+Derechos humanos,2018,China,21,61.9,71.4
+Derechos humanos,2019,EE.UU.,14,28.6,39.3
+Derechos humanos,2019,Brasil,14,57.1,71.4
+Derechos humanos,2019,China,14,64.3,71.4
+Desarrollo económico,1984,EE.UU.,20,5.0,12.5
+Desarrollo económico,1984,Brasil,19,94.7,97.4
+Desarrollo económico,1984,China,19,89.5,94.7
+Desarrollo económico,1985,EE.UU.,25,12.0,16.0
+Desarrollo económico,1985,Brasil,25,96.0,98.0
+Desarrollo económico,1985,China,25,88.0,94.0
+Desarrollo económico,1986,EE.UU.,20,5.0,12.5
+Desarrollo económico,1986,Brasil,20,100.0,100.0
+Desarrollo económico,1986,China,20,90.0,95.0
+Desarrollo económico,1987,EE.UU.,20,0.0,17.5
+Desarrollo económico,1987,Brasil,20,100.0,100.0
+Desarrollo económico,1987,China,20,95.0,97.5
+Desarrollo económico,1988,EE.UU.,18,5.6,19.4
+Desarrollo económico,1988,Brasil,18,88.9,94.4
+Desarrollo económico,1988,China,18,94.4,97.2
+Desarrollo económico,1989,EE.UU.,18,5.6,16.7
+Desarrollo económico,1989,Brasil,18,94.4,97.2
+Desarrollo económico,1989,China,17,100.0,100.0
+Desarrollo económico,1990,EE.UU.,6,0.0,0.0
+Desarrollo económico,1990,Brasil,6,100.0,100.0
+Desarrollo económico,1990,China,6,100.0,100.0
+Desarrollo económico,1991,EE.UU.,8,0.0,25.0
+Desarrollo económico,1991,Brasil,8,50.0,75.0
+Desarrollo económico,1991,China,8,50.0,75.0
+Desarrollo económico,1992,EE.UU.,5,0.0,30.0
+Desarrollo económico,1992,Brasil,5,40.0,70.0
+Desarrollo económico,1992,China,5,40.0,70.0
+Desarrollo económico,1993,EE.UU.,6,33.3,50.0
+Desarrollo económico,1993,Brasil,6,50.0,75.0
+Desarrollo económico,1993,China,6,33.3,66.7
+Desarrollo económico,1994,EE.UU.,4,0.0,37.5
+Desarrollo económico,1994,Brasil,4,25.0,62.5
+Desarrollo económico,1994,China,4,25.0,62.5
+Desarrollo económico,1995,EE.UU.,5,20.0,30.0
+Desarrollo económico,1995,Brasil,5,80.0,90.0
+Desarrollo económico,1995,China,5,60.0,80.0
+Desarrollo económico,1996,EE.UU.,3,0.0,16.7
+Desarrollo económico,1996,Brasil,3,100.0,100.0
+Desarrollo económico,1996,China,3,66.7,83.3
+Desarrollo económico,1997,EE.UU.,4,0.0,0.0
+Desarrollo económico,1997,Brasil,4,100.0,100.0
+Desarrollo económico,1997,China,4,100.0,100.0
+Desarrollo económico,1998,EE.UU.,6,16.7,25.0
+Desarrollo económico,1998,Brasil,6,100.0,100.0
+Desarrollo económico,1998,China,6,83.3,91.7
+Desarrollo económico,1999,EE.UU.,7,14.3,14.3
+Desarrollo económico,1999,Brasil,7,100.0,100.0
+Desarrollo económico,1999,China,7,85.7,92.9
+Desarrollo económico,2000,EE.UU.,3,0.0,0.0
+Desarrollo económico,2000,Brasil,3,100.0,100.0
+Desarrollo económico,2000,China,3,100.0,100.0
+Desarrollo económico,2001,EE.UU.,4,0.0,0.0
+Desarrollo económico,2001,Brasil,4,100.0,100.0
+Desarrollo económico,2001,China,4,100.0,100.0
+Desarrollo económico,2002,EE.UU.,6,0.0,8.3
+Desarrollo económico,2002,Brasil,6,100.0,100.0
+Desarrollo económico,2002,China,6,100.0,100.0
+Desarrollo económico,2003,EE.UU.,7,14.3,14.3
+Desarrollo económico,2003,Brasil,7,100.0,100.0
+Desarrollo económico,2003,China,7,100.0,100.0
+Desarrollo económico,2004,EE.UU.,7,0.0,0.0
+Desarrollo económico,2004,Brasil,7,100.0,100.0
+Desarrollo económico,2004,China,7,100.0,100.0
+Desarrollo económico,2005,EE.UU.,9,0.0,0.0
+Desarrollo económico,2005,Brasil,9,100.0,100.0
+Desarrollo económico,2005,China,9,100.0,100.0
+Desarrollo económico,2006,EE.UU.,9,0.0,5.6
+Desarrollo económico,2006,Brasil,9,100.0,100.0
+Desarrollo económico,2006,China,9,88.9,94.4
+Desarrollo económico,2007,EE.UU.,12,8.3,8.3
+Desarrollo económico,2007,Brasil,12,100.0,100.0
+Desarrollo económico,2007,China,12,100.0,100.0
+Desarrollo económico,2008,EE.UU.,13,0.0,7.7
+Desarrollo económico,2008,Brasil,12,100.0,100.0
+Desarrollo económico,2008,China,13,84.6,92.3
+Desarrollo económico,2009,EE.UU.,12,41.7,45.8
+Desarrollo económico,2009,Brasil,12,100.0,100.0
+Desarrollo económico,2009,China,12,91.7,95.8
+Desarrollo económico,2010,EE.UU.,7,0.0,14.3
+Desarrollo económico,2010,Brasil,7,100.0,100.0
+Desarrollo económico,2010,China,7,100.0,100.0
+Desarrollo económico,2011,EE.UU.,9,22.2,27.8
+Desarrollo económico,2011,Brasil,9,100.0,100.0
+Desarrollo económico,2011,China,9,100.0,100.0
+Desarrollo económico,2012,EE.UU.,12,41.7,41.7
+Desarrollo económico,2012,Brasil,12,100.0,100.0
+Desarrollo económico,2012,China,12,75.0,87.5
+Desarrollo económico,2013,EE.UU.,7,28.6,28.6
+Desarrollo económico,2013,Brasil,7,100.0,100.0
+Desarrollo económico,2013,China,7,100.0,100.0
+Desarrollo económico,2014,EE.UU.,11,27.3,31.8
+Desarrollo económico,2014,Brasil,11,100.0,100.0
+Desarrollo económico,2014,China,11,90.9,95.5
+Desarrollo económico,2015,EE.UU.,8,37.5,37.5
+Desarrollo económico,2015,Brasil,8,100.0,100.0
+Desarrollo económico,2015,China,8,87.5,93.8
+Desarrollo económico,2016,EE.UU.,14,50.0,53.6
+Desarrollo económico,2016,Brasil,14,100.0,100.0
+Desarrollo económico,2016,China,14,78.6,85.7
+Desarrollo económico,2017,EE.UU.,20,15.0,20.0
+Desarrollo económico,2017,Brasil,20,100.0,100.0
+Desarrollo económico,2017,China,20,85.0,87.5
+Desarrollo económico,2018,EE.UU.,18,16.7,19.4
+Desarrollo económico,2018,Brasil,18,94.4,97.2
+Desarrollo económico,2018,China,18,83.3,86.1
+Desarrollo económico,2019,EE.UU.,16,25.0,31.2
+Desarrollo económico,2019,Brasil,16,75.0,87.5
+Desarrollo económico,2019,China,16,62.5,75.0

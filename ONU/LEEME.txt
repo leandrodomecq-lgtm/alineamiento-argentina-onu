@@ -1,0 +1,15 @@
+Votaciones nominales de la Asamblea General de la ONU (1946 - enero 2020)
+Fuente: Erik Voeten, Anton Strezhnev y Michael Bailey, "United Nations General Assembly Voting Data", Harvard Dataverse (CC0, dominio publico),
+en la version procesada por el paquete de R "unvotes" (David Robinson), datos descargados de Dataverse en febrero de 2021.
+
+Archivos (se unen por la columna rcid = id de la votacion):
+- un_votes.csv            Una fila por pais y votacion. Columnas: rcid, country, country_code, vote (yes / no / abstain).
+- un_roll_calls.csv       Una fila por votacion. Columnas: rcid, session (sesion de la AG), importantvote (1 = voto clave segun el Depto. de Estado de EE.UU.),
+                          date, unres (codigo de resolucion), amend (enmienda), para (votacion de un parrafo), short (titulo corto), descr (descripcion).
+- un_roll_call_issues.csv Tema de cada votacion. Columnas: rcid, short_name, issue
+                          (me = conflicto palestino, nu = armas nucleares, di = desarme, hr = derechos humanos, co = colonialismo, ec = desarrollo economico).
+                          Muchas votaciones no tienen tema y algunas tienen mas de uno.
+
+Notas:
+- Las ausencias no figuran como fila: si un pais no aparece en una votacion, no voto o estuvo ausente.
+- Para 2020-2025 hay que completar con la base de GESIS (UNGA Resolutions: Voting Data and Issue Categories).

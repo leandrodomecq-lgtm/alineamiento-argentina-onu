@@ -2,7 +2,8 @@
 main.py
 -------
 Corre todo el análisis de punta a punta:
-    limpieza -> indicadores -> verificación -> tablas (CSV + Excel) -> gráficos.
+    limpieza -> indicadores (coincidencia, acuerdo y voto con la mayoría)
+    -> verificación -> tablas (CSV + Excel) -> gráficos.
 
 Uso:  python main.py
 """
@@ -13,7 +14,13 @@ from pathlib import Path
 # Permite importar los módulos de la carpeta src/ desde acá.
 sys.path.insert(0, str(Path(__file__).resolve().parent / "src"))
 
-from analisis import calcular_tablas, guardar_tablas, verificar  # noqa: E402
+from analisis import (  # noqa: E402
+    calcular_mayoria,
+    calcular_tablas,
+    guardar_tablas,
+    verificar,
+    verificar_mayoria,
+)
 from graficos import generar_graficos  # noqa: E402
 from limpieza import construir_base  # noqa: E402
 
@@ -28,16 +35,21 @@ def main():
 
     print("2. Calculando indicadores...")
     tablas = calcular_tablas(base, temas_largo)
+    mayoria = calcular_mayoria(base)
 
     print("3. Verificando resultados...")
     votos_arg, por_pais = verificar(base, tablas)
     print(f"   Votos de Argentina en el período: {votos_arg}")
     for pais, n in por_pais.items():
         print(f"   Votaciones comparables con {pais}: {n}")
+    etapas = verificar_mayoria(base, mayoria)
+    print("   Voto de Argentina con la mayoría de la Asamblea:")
+    for _, fila in etapas[etapas["pais"] == "Argentina"].iterrows():
+        print(f"   - {fila['etapa']}: {fila['con_mayoria_pct']}% de {fila['n_votaciones']} votos")
 
     print("4. Guardando tablas...")
-    ruta_excel = guardar_tablas(tablas, validacion_temas)
-    print(f"   {len(tablas) + 1} CSV y {ruta_excel.name}")
+    ruta_excel = guardar_tablas({**tablas, **mayoria}, validacion_temas)
+    print(f"   {len(tablas) + len(mayoria) + 1} CSV y {ruta_excel.name}")
     print("   Coincidencia de la clasificación de temas con Voeten (F1, 1983-2019):")
     for _, fila in validacion_temas.iterrows():
         print(f"   - {fila['tema']}: {fila['f1']:.2f}")

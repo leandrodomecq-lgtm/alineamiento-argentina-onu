@@ -7,7 +7,8 @@ el año, el gobierno argentino en funciones, los temas (temas.py) y la marca de 
 clave (tomada de la base de Voeten, que llega hasta 2019).
 
 Resultado principal: `construir_base()` devuelve una tabla con UNA FILA POR RESOLUCIÓN
-votada (desde la asunción de Alfonsín) y una columna con el voto de cada país analizado.
+votada (desde la asunción de Alfonsín) y una columna con el voto de cada país analizado,
+más la posición mayoritaria de la Asamblea en esa resolución.
 """
 
 from pathlib import Path
@@ -113,14 +114,29 @@ def verificar_totales(resoluciones, votos):
     assert not votos.duplicated(["undl_id", "ms_code"]).any(), "Hay votos repetidos"
 
 
+def posicion_mayoritaria(resoluciones):
+    """
+    Posición de la mayoría de la Asamblea en cada resolución: la opción (sí, no o
+    abstención) que sumó más votos según los totales de la base. Si dos opciones
+    empatan, queda vacía (NaN). Como la base solo trae resoluciones aprobadas, casi
+    siempre es "yes".
+    """
+    totales = resoluciones[["total_yes", "total_no", "total_abstentions"]].set_axis(
+        ["yes", "no", "abstain"], axis=1)
+    mayoria = totales.idxmax(axis=1)
+    empate = totales.eq(totales.max(axis=1), axis=0).sum(axis=1) > 1
+    return mayoria.mask(empate)
+
+
 def construir_base():
     """
     Devuelve (base, temas_largo, validacion_temas):
 
     - base: una fila por resolución desde 1983-12-10, con columnas de contexto
-      (undl_id, fecha, anio, gobierno, importantvote, titulo) y una columna por país
-      con su voto ("yes", "no", "abstain" o NaN si no votó). importantvote es NaN
-      desde 2020 (no hay dato).
+      (undl_id, fecha, anio, gobierno, importantvote, titulo), la posición mayoritaria
+      de la Asamblea (mayoria) y la cantidad de votos en contra (total_no), y una
+      columna por país con su voto ("yes", "no", "abstain" o NaN si no votó).
+      importantvote es NaN desde 2020 (no hay dato).
     - temas_largo: una fila por resolución y tema. Una resolución con dos temas
       aparece dos veces; una resolución sin tema no aparece.
     - validacion_temas: comparación de la clasificación de temas con la de Voeten.
@@ -141,12 +157,16 @@ def construir_base():
     hasta_2019 = resoluciones["date"] <= FIN_VOTOS_CLAVE
     resoluciones.loc[hasta_2019, "importantvote"] = resoluciones.loc[hasta_2019, "importantvote"].fillna(0)
 
-    columnas = ["undl_id", "date", "anio", "gobierno", "session", "importantvote", "resolution", "title"]
+    resoluciones["mayoria"] = posicion_mayoritaria(resoluciones)
+
+    columnas = ["undl_id", "date", "anio", "gobierno", "session", "importantvote", "resolution", "title",
+                "mayoria", "total_no"]
     base = resoluciones[columnas].merge(ancho, on="undl_id", how="left")
     base = base.rename(columns={"date": "fecha", "title": "titulo", "resolution": "simbolo"})
 
     # Período de análisis: desde la asunción de Alfonsín.
     base = base[base["fecha"] >= INICIO_ANALISIS].reset_index(drop=True)
+    assert base["mayoria"].notna().all(), "Hay resoluciones del período sin posición mayoritaria"
 
     # Temas por palabras clave, sobre todas las resoluciones del período.
     temas = clasificar(resoluciones[resoluciones["undl_id"].isin(base["undl_id"])])

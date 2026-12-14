@@ -7,7 +7,7 @@ Análisis de datos aplicado a relaciones internacionales: cómo vota Argentina e
 ## Pregunta de investigación
 
 1. ¿La política exterior argentina en la ONU cambia con cada gobierno o muestra continuidad como **política de Estado**?
-2. ¿Con quién se alinea Argentina: EE.UU., Brasil o China?
+2. ¿Con quién se alinea Argentina: EE.UU., Brasil o China? ¿Y vota con la mayoría de la Asamblea, en la que predomina el Sur Global?
 3. ¿El alineamiento varía según el tema (Medio Oriente, desarme, derechos humanos, etc.)?
 
 ## Datos
@@ -32,11 +32,13 @@ Análisis de datos aplicado a relaciones internacionales: cómo vota Argentina e
 | **Coincidencia simple** | Votaron igual = 1; votaron distinto = 0. Se promedia. |
 | **Índice de acuerdo** | Votaron igual = 1; uno se abstiene y el otro no = 0,5; votos opuestos (sí/no) = 0. Se promedia. Es el criterio habitual en la literatura sobre votaciones en la AG. |
 
-Cada indicador se calcula para cuatro recortes:
+Los dos indicadores de pares se calculan para cuatro recortes:
 - **por año y por gobierno**, con todas las votaciones;
 - **solo con votos clave**, entre 1983 y 2019;
 - **por tema** (seis temas);
 - **para el período completo**.
+
+**Voto con la mayoría de la Asamblea.** Un tercer indicador, que no compara pares de países: el % de votaciones en que un país votó igual que la mayoría de la Asamblea, es decir, la opción (sí, no o abstención) que sumó más votos en esa resolución según los totales de la base. Se calcula para Argentina y los tres socios, por año, por gobierno y por etapa (1983-2023 y Milei), excluyendo las votaciones en que el país no votó. Como el G77 reúne a más de 130 de los 193 miembros, la mayoría de la Asamblea sirve como aproximación a la posición del Sur Global. Las tablas también cuentan los votos en contra (`en_contra_n`) y las veces que el país quedó en minoría votando igual que EE.UU. (`minoria_igual_eeuu_n`; para EE.UU. es simplemente su cantidad de votos en minoría).
 
 **Gobiernos.** Cada votación se asigna al gobierno en funciones en la fecha en que se votó. El día de asunción cuenta para el gobierno entrante.
 
@@ -103,13 +105,16 @@ La coincidencia es casi total en Medio Oriente y armas nucleares, y más baja en
 
    ![Mapa de calor tema x gobierno](outputs/graficos/3_calor_temas_eeuu.png)
 
-**Respuesta tentativa.** Entre 1983 y 2023, el voto argentino en la ONU muestra un núcleo estable que se parece a una política de Estado: cercanía con Brasil y con el bloque mayoritario del Sur Global, y distancia con EE.UU. en Medio Oriente y descolonización. Sobre ese núcleo, cada gobierno introdujo virajes de grado, que se ven sobre todo en los votos clave (Menem, Macri). El gobierno de Milei rompe ese patrón: es el primero en que Argentina vota más cerca de EE.UU. que de Brasil y China, y el cambio alcanza a casi todos los temas. La excepción es colonialismo, donde se mantiene la posición histórica.
+7. **Hasta 2023 Argentina votó casi siempre con la mayoría de la Asamblea; con Milei, menos de la mitad de las veces.** Entre 1983 y 2023, Argentina votó con la mayoría en el **85,9%** de las 3.589 votaciones en que participó, con un mínimo de 74,4% bajo Menem. Bajo Milei, en el **41,1%** de 304. En esos cuarenta años votó en contra de 20 resoluciones que la Asamblea aprobó (14 de ellas con Menem, ninguna con Macri ni con A. Fernández); bajo Milei, de **131**. De las 179 veces que quedó en minoría bajo Milei, en 136 votó igual que EE.UU. En el mismo período, Brasil votó con la mayoría en el 93,2% de los casos, China en el 82,2% y EE.UU. en el 16,1%. *(tablas `mayoria_gobierno` y `mayoria_etapa`)*
+
+**Respuesta tentativa.** Entre 1983 y 2023, el voto argentino en la ONU muestra un núcleo estable que se parece a una política de Estado: cercanía con Brasil y con el bloque mayoritario del Sur Global, y distancia con EE.UU. en Medio Oriente y descolonización. Sobre ese núcleo, cada gobierno introdujo virajes de grado, que se ven sobre todo en los votos clave (Menem, Macri). El gobierno de Milei rompe ese patrón: es el primero en que Argentina vota más cerca de EE.UU. que de Brasil y China, deja de votar con la mayoría de la Asamblea en más de la mitad de los casos, y el cambio alcanza a casi todos los temas. La excepción es colonialismo, donde se mantiene la posición histórica.
 
 ## Limitaciones
 
 - **Resoluciones por consenso.** Solo se registran las votaciones nominales. Las resoluciones aprobadas por consenso, que son la mayoría, no figuran, así que el nivel de desacuerdo se sobreestima.
 - **El conjunto de votaciones cambia con el tiempo.** En 2025 hubo 192 resoluciones votadas, el doble de lo habitual, y EE.UU. votó en contra en 174 (en 2023 lo había hecho en 49 de 88). Entre ellas hay resoluciones de rutina que en otros años se votaban poco, como las de cooperación entre la ONU y organismos regionales. Esto cambia la mezcla de temas de los últimos años.
-- **Ausencias de Argentina bajo Milei.** Argentina no votó en 51 de las 355 resoluciones de su gobierno, todas de 2025-2026. En las 51 EE.UU. votó en contra, y en al menos la mitad fue el único país en hacerlo. Es decir, cuando EE.UU. queda solo, Argentina tiende a no votar en lugar de acompañarlo o votar distinto. El indicador las excluye. Si se cuentan como desacuerdo, la coincidencia con EE.UU. baja de 62,7% a 53,7%, pero sigue muy por encima de la de Brasil y China.
+- **Ausencias de Argentina bajo Milei.** Argentina no votó en 51 de las 355 resoluciones de su gobierno, todas de 2025-2026. En las 51 EE.UU. votó en contra, y en 34 fue el único país en hacerlo. Es decir, cuando EE.UU. queda solo, Argentina tiende a no votar en lugar de acompañarlo o votar distinto. El indicador las excluye. Si se cuentan como desacuerdo, la coincidencia con EE.UU. baja de 62,7% a 53,7%, pero sigue muy por encima de la de Brasil y China.
+- **Voto con la mayoría.** La mayoría de la Asamblea es una aproximación al Sur Global, no una medición directa del G77: no distingue quién forma esa mayoría en cada votación. Como la base solo trae resoluciones aprobadas, la mayoría es "sí" en 3.922 de las 3.968 resoluciones del período (en las otras 46 ganó la abstención), así que el indicador mide sobre todo el apoyo a lo que la Asamblea aprueba. También depende de qué se vota cada año (ver el punto anterior sobre 2025).
 - **Resoluciones que se repiten cada año.** Muchas resoluciones (por ejemplo, las de Palestina o el embargo a Cuba) se votan todos los años con texto casi igual. Pesan mucho en los promedios aunque no reflejen decisiones nuevas.
 - **Gobierno de Milei en curso.** Los datos llegan hasta el 17/09/2026: incluyen las sesiones 78 (desde diciembre de 2023), 79 y 80. 2026 tiene solo 22 votaciones comparables.
 - **Coincidencia no es alineamiento causal.** Votar igual que otro país no implica seguirlo ni coordinar con él: dos países pueden coincidir por razones propias. Los indicadores describen cercanía, no explican influencia.
@@ -133,8 +138,8 @@ En macOS o Linux, el entorno se activa con `source .venv/bin/activate`.
 
 `main.py` ejecuta todo en orden:
 1. limpieza: carga, controles de totales (5.730 resoluciones, una fila por país y resolución), gobiernos, votos clave y temas;
-2. cálculo de indicadores;
-3. controles de calidad: 3.893 votos de Argentina en el período, porcentajes entre 0 y 100, acuerdo ≥ coincidencia, y totales por año iguales a los totales por gobierno;
+2. cálculo de indicadores (coincidencia, acuerdo y voto con la mayoría);
+3. controles de calidad: 3.893 votos de Argentina en el período, porcentajes entre 0 y 100, acuerdo ≥ coincidencia, totales por año iguales a los totales por gobierno, y en el voto con la mayoría, votos por año, gobierno y etapa iguales a los votos emitidos de cada país;
 4. exportación de tablas, validación de temas y gráficos.
 
 Los extractos de `ONU/` ya están en el repositorio, así que no hace falta descargar nada. Para **actualizar los datos** cuando la ONU publique una versión nueva, hay que cambiar la URL, la versión y el md5 en `src/datos_onu.py` y correr:
@@ -149,12 +154,12 @@ El script descarga la base completa (unos 370 MB) en `ONU/undl/`, que no se sube
 ├── ONU/                      extractos de la base de la ONU + tablas de Voeten (LEEME.txt)
 ├── src/
 │   ├── datos_onu.py          descarga la base de la ONU y genera los extractos
-│   ├── limpieza.py           carga, tipos, unión de tablas, año, gobierno y votos clave
+│   ├── limpieza.py           carga, tipos, unión de tablas, año, gobierno, votos clave y mayoría
 │   ├── temas.py              clasificación de temas y cruce/validación con Voeten
 │   ├── analisis.py           indicadores, verificaciones y exportación de tablas
 │   └── graficos.py           gráficos PNG
 ├── outputs/
-│   ├── tablas/               10 CSV + indicadores_alineamiento_argentina.xlsx
+│   ├── tablas/               13 CSV + indicadores_alineamiento_argentina.xlsx
 │   └── graficos/             3 PNG (16:9, alta resolución)
 ├── main.py
 └── requirements.txt
@@ -164,5 +169,7 @@ El script descarga la base completa (unos 370 MB) en `ONU/undl/`, que no se sube
 - `anual`, `gobierno` y `total_periodo`: todas las votaciones;
 - `clave_anual`, `clave_gobierno` y `clave_periodo`: solo votos clave (1983-2019);
 - `tema_anual`, `tema_gobierno` y `tema_periodo`: por tema.
+
+`mayoria_anual`, `mayoria_gobierno` y `mayoria_etapa` tienen el voto con la mayoría de la Asamblea para los cuatro países, con las columnas `n_votaciones`, `con_mayoria_pct`, `en_contra_n` y `minoria_igual_eeuu_n`.
 
 `validacion_temas.csv` compara la clasificación de temas con la de Voeten. El Excel tiene una hoja por indicador y recorte, en formato ancho (una columna por país), más una hoja de notas y una de validación de temas.
